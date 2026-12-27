@@ -17,6 +17,9 @@ on:
         required: true
         default: 'videos/bateria'
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -34,7 +37,6 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             VID="${{ github.event.inputs.video }}"
           else
-            # Detectar la(s) carpeta(s) videos/<tema> que cambiaron en este push
             VID=""
             for f in $(git diff --name-only ${{ github.event.before }} ${{ github.sha }}); do
               case "$f" in
@@ -44,6 +46,7 @@ jobs:
             [ -z "$VID" ] && VID="videos/bateria"
           fi
           echo "VIDEO=$VID" >> "$GITHUB_ENV"
+          echo "NOMBRE=$(basename "$VID")" >> "$GITHUB_ENV"
           echo "Detectado: $VID"
 
       - name: Instalar Python
@@ -87,18 +90,43 @@ jobs:
       - name: Render final (MP4)
         run: python scripts/taller.py video "$VIDEO"
 
-      - name: Subir hoja de escenas
+      - name: Subir hoja de escenas (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hoja-escenas
-          path: videos/**/trabajo/hoja.jpg
+          name: hoja-escenas-${{ env.NOMBRE }}
+          path: ${{ env.VIDEO }}/trabajo/hoja.jpg
           if-no-files-found: ignore
 
-      - name: Subir MP4
+      - name: Subir MP4 (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: video-mp4
-          path: videos/**/*.mp4
+          name: video-${{ env.NOMBRE }}
+          path: ${{ env.VIDEO }}/*.mp4
           if-no-files-found: ignore
+
+      - name: Publicar MP4 como asset de Release (ver/descargar en el navegador)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MP4=$(ls "$VIDEO"/*.mp4 2>/dev/null | head -1)
+          if [ -z "$MP4" ]; then echo "No hay MP4, no creo release"; exit 0; fi
+          TAG="render-${NOMBRE}-$(date +%Y%m%d-%H%M%S)"
+          echo "Release tag: $TAG"
+          gh release create "$TAG" "$MP4" \
+            --title "Video: ${NOMBRE}" \
+            --notes "Render automatico de ${VIDEO} (commit ${{ github.sha }}). MP4 adjunto como asset." \
+            --latest
+          echo "RELEASE=$TAG" >> "$GITHUB_ENV"
+
+      - name: Resumen
+        if: always()
+        run: |
+          echo "## Resultado" >> $GITHUB_STEP_SUMMARY
+          echo "- Video: \`$VIDEO\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Artifacts: pestaña Actions → este run → sección Artifacts" >> $GITHUB_STEP_SUMMARY
+          if [ -n "$RELEASE" ]; then
+            echo "- Release: https://github.com/${{ github.repository }}/releases/tag/$RELEASE" >> $GITHUB_STEP_SUMMARY
+          fi
