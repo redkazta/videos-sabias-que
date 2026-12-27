@@ -1,0 +1,100 @@
+{
+ "titulo": "La batería",
+ "golpe_frase": 11,
+ "frases": [
+  "¿*Sabías* *que* cuando|tu *celular* se apaga|en *cero* por ciento…",
+  "todavía le *queda*|*batería?*",
+  "Te hace creer que|ya *no* tiene *nada.*",
+  "Pero *adentro…*",
+  "se *guardó* un poquito.",
+  "Lo hace *a* *propósito:*",
+  "si una batería de litio|se *vacía* por completo,",
+  "se puede *dañar*|para *siempre.*",
+  "Por eso se apaga *antes.*",
+  "Y *no* te lo dice.",
+  "Solo te pide|que lo *cargues.*",
+  "Igual que *ella,*",
+  "cuando te dijo que ya|*no* tenía *nada* para dar.",
+  "*Sí* tenía.",
+  "Se lo estaba *guardando*|a *otro.*"
+ ],
+ "efectos": [
+  [
+   "bip",
+   0,
+   0.05
+  ],
+  [
+   "bip",
+   0,
+   0.75
+  ],
+  [
+   "bip",
+   0,
+   1.4
+  ],
+  [
+   "baja",
+   0,
+   2.5
+  ],
+  [
+   "pop",
+   1,
+   0
+  ],
+  [
+   "pop",
+   2,
+   0.1
+  ],
+  [
+   "aire",
+   3,
+   0
+  ],
+  [
+   "pop",
+   4,
+   0.25
+  ],
+  [
+   "golpe",
+   5,
+   0.45
+  ],
+  [
+   "golpe",
+   7,
+   0.65
+  ],
+  [
+   "clic",
+   9,
+   0
+  ],
+  [
+   "bip",
+   10,
+   0.85
+  ],
+  [
+   "pop",
+   12,
+   1.0
+  ],
+  [
+   "pop",
+   14,
+   0.95
+  ]
+ ],
+ "voz": "voz.mp3",
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "AMOR",
+ "dura_final": 8
+}

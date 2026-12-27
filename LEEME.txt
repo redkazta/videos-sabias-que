@@ -1,0 +1,40 @@
+SKILL GRATIS: VIDEOS "SABIAS QUE" CON GOLPE FINAL
+
+QUE HACE
+Le dices un tema a Claude y te arma un video vertical para TikTok, Reels o Shorts:
+busca el dato, escribe el guion, dibuja la animacion, pone subtitulos, efectos y musica, y te da el MP4.
+
+QUE NECESITAS
+1. Una cuenta de Claude.
+2. Una voz: tu propia voz grabada con el celular, ElevenLabs u otro programa.
+3. Tu cancion (opcional). Sin cancion sale con una musica de muestra.
+
+OPCION A: EN LA PAGINA DE CLAUDE (la mas facil, desde una computadora)
+1. NO descomprimas el ZIP.
+2. Entra a claude.ai y ve a Configuracion > Capacidades (Settings > Capabilities).
+   Activa "Crear y editar archivos" (Create and edit files / Code execution).
+3. En el menu de la izquierda abre "Plugins" (o entra a claude.ai/plugins).
+4. Toca "Agregar" (Add) y luego "Subir plugin" (Upload plugin). Elige el ZIP.
+   Si tu menu dice "Customize": Customize > Skills > + > Create skill > Upload a skill.
+5. Abre un chat nuevo y escribe:
+   Usa la skill videos-sabias-que y hazme un video sobre los pulpos, con golpe de friendzone
+
+OPCION B: CON CLAUDE CODE EN TU COMPUTADORA (mejor si vas a hacer muchos)
+1. Instala Python 3.10 o mas nuevo (python.org). En Windows marca "Add Python to PATH".
+2. Descomprime el ZIP y copia la carpeta "videos-sabias-que" dentro de:
+     Windows:    C:\Users\TU_USUARIO\.claude\skills\
+     Mac/Linux:  ~/.claude/skills/
+   Si la carpeta "skills" no existe, creala.
+   Debe quedar asi: skills > videos-sabias-que > SKILL.md  (no una carpeta dentro de otra igual)
+3. Cierra y vuelve a abrir Claude Code en una carpeta nueva, por ejemplo "mis videos".
+4. Escribe:  Usa la skill videos-sabias-que y revisa que todo este instalado
+   Claude te dice que falta y lo instala con tu permiso.
+
+COMO SALE BIEN
+- Lee el guion antes de hacer la voz y pide cambios hasta que te guste.
+- Haz la voz en una sola toma, con una pausa entre frases.
+- Escucha el video completo antes de publicarlo.
+- Hacer un video gasta bastante uso de tu plan de Claude. Si llegas al limite, sigue mas tarde en el mismo chat.
+
+SI ALGO FALLA
+Copia el error, pegaselo a Claude y dile "arreglalo".

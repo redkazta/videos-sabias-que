@@ -1,0 +1,15 @@
+# Basura de Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Salidas de render (se pueden regenerar)
+videos/**/trabajo/
+videos/**/*.mp4
+videos/**/hoja.jpg
+videos/**/cuadro_*.jpg
+
+# Archivos de trabajo locales
+*.wav
+trabajo/
