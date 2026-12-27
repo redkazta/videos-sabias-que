@@ -1,0 +1,42 @@
+{
+ "titulo": "Los pulpos",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|un *pulpo* tiene|*tres* *corazones…*?",
+  "y uno de ellos|se *apaga*|cuando *nada?*",
+  "Es el corazón|que le *manda*|la sangre a *todo* el cuerpo.",
+  "Cuando quiere|*escapar* rápido|se lanza a chorro.",
+  "Pero al nadar|la presión le *aprieta*|las *venas.*",
+  "Y ese corazón|se *para* un momento.",
+  "Por eso *no* nada mucho rato.",
+  "Prefiere *caminar* despacio|por el fondo…",
+  "y quedarse|*quieto* en la roca.",
+  "Es el mismo corazón|que se *guarda*|para *otro.*",
+  "Igual que *tú,*",
+  "cuando *ella* te dijo|que solo te veía|como un *amigo.*",
+  "Y seguiste ahí, *quieto…*",
+  "*Sí* te quería.",
+  "Solo no *así.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [
+  ["pop", 0, 0.1],
+  ["bip", 0, 0.8],
+  ["baja", 1, 0.2],
+  ["golpe", 1, 1.0],
+  ["pop", 3, 0.3],
+  ["aire", 4, 0.4],
+  ["clic", 5, 0.5],
+  ["pop", 8, 0.2],
+  ["golpe", 10, 0.4],
+  ["pop", 12, 0.6]
+ ],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "AMIGO",
+ "dura_final": 8
+}
