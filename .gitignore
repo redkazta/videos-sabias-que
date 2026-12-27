@@ -1,3 +1,6 @@
+# Carpeta interna de la herramienta que abrió este proyecto (no subir)
+.commandcode/
+
 # Basura de Python
 __pycache__/
 *.pyc
