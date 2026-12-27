@@ -58,6 +58,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r scripts/requisitos.txt
+          python -m pip install edge-tts
 
       - name: Instalar Chromium de Playwright
         run: python -m playwright install --with-deps chromium
@@ -70,6 +71,15 @@ jobs:
 
       - name: Listar carpeta del video
         run: ls -la "$VIDEO"
+
+      - name: Generar voz (si falta voz.mp3)
+        run: |
+          if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
+            echo "Ya hay voz, no genero"
+          else
+            echo "Sin voz -> generando con edge-tts"
+            python scripts/generar_voz.py "$VIDEO"
+          fi
 
       - name: Tiempos (voz real si existe, si no prueba)
         run: |
