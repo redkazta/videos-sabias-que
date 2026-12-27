@@ -12,7 +12,7 @@ import os, sys, subprocess, shutil
 from pathlib import Path
 
 # EDITAR: pon aquí la URL de tu repo cuando lo crees en GitHub.
-REPO_URL = os.environ.get('VSQ_REPO_URL', 'https://github.com/TU_USUARIO/videos-sabias-que.git')
+REPO_URL = os.environ.get('VSQ_REPO_URL', 'https://github.com/redkazta/videos-sabias-que.git')
 BRANCH = os.environ.get('VSQ_BRANCH', 'main')
 DESTINO = os.environ.get('VSQ_DIR', '/content/videos-sabias-que')
 
