@@ -1,3 +1,4 @@
+// Una sola pieza: continuidad de superficie, presa y pez en cada plano.
 // El pez arquero: caza visual con chorros y corrige su puntería.
 function pez(x,y,s,t,angulo=0){
  g.save();g.translate(x,y+Math.sin(t*2.5)*5);g.rotate(angulo);g.scale(s,s);
