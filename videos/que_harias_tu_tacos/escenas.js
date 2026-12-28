@@ -187,12 +187,13 @@ function tacoPausa(x,y,q,t,opacidad=1) {
 function tacoTortilla(x,y,s,mordida=0,rot=0) {
   g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);
   if(mordida>0){
-    // Recorte de la esquina mordida.
-    g.beginPath();g.rect(-210,-150,420,310);
-    g.moveTo(180,-50);g.arc(180,-50,55,0,Math.PI*2);
-    g.moveTo(137,-88);g.arc(137,-88,43,0,Math.PI*2);
-    g.moveTo(108,-105);g.arc(108,-105,33,0,Math.PI*2);
-    g.clip('evenodd');
+    // Borde irregular que deja visible el relleno después de cada mordida.
+    const d=mordida>1?48:88;
+    g.beginPath();g.moveTo(-210,-150);g.lineTo(d,-150);g.lineTo(d,-82);
+    g.quadraticCurveTo(d-14,-57,d+17,-46);
+    g.quadraticCurveTo(d+5,-20,d+37,-10);
+    g.quadraticCurveTo(d+26,12,190,22);
+    g.lineTo(210,160);g.lineTo(-210,160);g.closePath();g.clip();
   }
   // Tortilla doblada, borde tostado y relleno de pastor.
   g.beginPath();g.moveTo(-174,-8);
@@ -274,22 +275,30 @@ function tacoManoDer(x,y,s,rot=0) {
   g.restore();
 }
 
-function tacoVistaManos(t,q,mordida,cuatro,run=0) {
+function tacoVistaManos(t,q,mordida,cuatro,run=0,vista=-1) {
   const bob=run*Math.sin(t*13)*13;
+  if(vista===3||vista===4){
+    // Mirada hacia abajo al recibir la orden.
+    tacoManoIzq(330,1120,1.45);
+    tacoManoDer(730,1150,1.12,.17);
+    tacoCharola(520,1055,1.32,true);
+    return;
+  }
   const tx=225-run*18,ty=1160+bob*.6;
   tacoManoIzq(tx,ty,1);
   tacoCharola(tx+22,ty-32,.82,cuatro);
-  const x=mix(825,575,q)+run*Math.sin(t*6)*14;
-  const y=mix(1115,940,q)+bob;
-  tacoManoDer(x+30,y+15,1.03,-.05+run*Math.sin(t*8)*.03);
-  tacoTortilla(x,y,1.0,mordida,-.17+run*Math.sin(t*8)*.035);
-  // Pulgar por delante de la tortilla.
-  g.save();g.translate(x,y);g.rotate(-.17);
+  const x=mix(825,505,q)+run*Math.sin(t*6)*14;
+  const y=mix(1115,855,q)+bob;
+  const s=1+.42*q;
+  g.save();g.translate(x,y);g.scale(s,s);
+  tacoManoDer(30,15,1.03,-.05+run*Math.sin(t*8)*.03);
+  tacoTortilla(0,0,1,mordida,-.17+run*Math.sin(t*8)*.035);
+  g.save();g.rotate(-.17);
   g.beginPath();g.moveTo(118,100);g.quadraticCurveTo(80,66,64,36);
   g.quadraticCurveTo(54,15,67,7);g.quadraticCurveTo(80,0,92,18);
   g.lineTo(142,64);g.lineTo(158,83);g.closePath();
   g.fillStyle='#ca8a61';g.fill();g.strokeStyle='#614034';g.lineWidth=4;g.stroke();
-  ell(75,22,9,13,'#edb08a',-.4);g.restore();
+  ell(75,22,9,13,'#edb08a',-.4);g.restore();g.restore();
 }
 
 function tacoViñeta() {
@@ -307,12 +316,12 @@ function escena(t) {
   const esquiva=k===8?Math.sin(p*Math.PI)*.16:0;
   const avance=k<10?0:k===10?.14*p:k===11?.14+.07*p:
     .21+.055*(k-12+p);
-  const pan=k===3?-35*p:k===4?-35:k===8?Math.sin(p*Math.PI)*105:
+  const pan=k===3?-110*p:k===4?-110:k===8?Math.sin(p*Math.PI)*105:
     k===9?75*p:k>=10?55+Math.sin(t*2.6)*15:0;
   g.save();
   g.translate(540,960);
   g.rotate(sacudida-esquiva);
-  const zoom=1.10+avance+(carrera?.018*Math.sin(t*13):0);
+  const zoom=1.10+avance+(k===4?.12:0)+(carrera?.018*Math.sin(t*13):0);
   g.scale(zoom,zoom);g.translate(-540-pan,-960);
   tacoCalle(mundo,pan*.25);tacoHumo(mundo);
   if(k>=9&&k<=13)tacoGrupo(k===10?1:0);
@@ -334,6 +343,14 @@ function escena(t) {
   }else if(k===7||k===8||k===9||k===13||k===14||k===15){
     tacoPausa(540,850,1,t,.19);
   }
+  if(k===10||k===11){
+    // Líneas breves en las orillas refuerzan el avance de la cámara.
+    for(let i=0;i<18;i++){
+      const lado=i%2?-1:1, u=(rnd(i+640)+t*1.8)%1;
+      const x=540+lado*(390+u*210),y=820+u*510;
+      line(x,y,x+lado*22,y+50,3,'rgba(255,197,135,'+(.08+.20*u)+')');
+    }
+  }
   if(k===3){
     // El rebobinado de la presentación se comunica con líneas inversas.
     for(let i=0;i<9;i++){
@@ -341,9 +358,9 @@ function escena(t) {
       line(70+((rnd(i)*800+p*250)%800),y,40+((rnd(i)*800+p*250)%800),y,4,'rgba(138,217,255,.45)');
     }
   }
-  const acercar=k===1?ss(0,1,p):k===5?ss(.05,.78,p):k===11?ss(.05,.82,p):0;
+  const acercar=k===1?ss(0,1,p):k===5?ss(.05,.94,p):k===11?ss(.05,.94,p):0;
   const mordida=k===2||k===3||k===4||k===5?0:k>=12?2:k>=6?1:0;
-  tacoVistaManos(t,acercar*.78,mordida,k===3||k===4||k===5,carrera);
+  tacoVistaManos(t,acercar,mordida,k===3||k===4||k===5,carrera,k);
   if(k===4)pill('PUESTO DE DON JUAN',C0(k),t);
   if(k===6)pill('TIEMPO CONGELADO',C0(k)+.18,t);
   if(k===12)pill('OTRA PAUSA',C0(k)+.15,t);
