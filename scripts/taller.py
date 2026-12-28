@@ -212,10 +212,20 @@ async def abre(p):
     raise primero
 async def pagina(p, v, J):
     if not (v.d/'escenas.js').exists(): sys.exit(f'Falta {v.d/"escenas.js"}')
+    placas = []
+    if (v.d/'blender_scene.py').exists():
+        placas = sorted((v.t/'plates').glob('scene_*.jpg'))
+        if len(placas) != len(J['tm']):
+            sys.exit(f'Faltan placas de Blender: hay {len(placas)} para {len(J["tm"])} frases. Corre: python scripts/render_blender.py {v.d}')
+        placas = ['data:image/jpeg;base64,' + base64.b64encode(x.read_bytes()).decode('ascii') for x in placas]
+    cutout = v.d/'wombat_cutout.png'
+    sujeto = 'data:image/png;base64,' + base64.b64encode(cutout.read_bytes()).decode('ascii') if cutout.exists() else None
     b = await abre(p); q = await b.new_page(); err = []; q.on('pageerror', lambda e: err.append(str(e)))
     await q.goto((AQUI/'assets'/'lienzo.html').as_uri()); await q.add_script_tag(content=(v.d/'escenas.js').read_text(encoding='utf-8'))
     if err: sys.exit('escenas.js tiene un error: '+err[0])
-    await q.evaluate('([a,b,c,d])=>init(a,b,c,d)', [J['tm'], J['D'], J['cap'], {**{k: v.c[k] for k in ('final_texto', 'dura_final', 'gancho')}, 'cierre_n': (len(CIERRE_FRASES) if v.c.get('cierre', False) else 0)}]); return q
+    cfg = {**{k: v.c[k] for k in ('final_texto', 'dura_final', 'gancho')},
+           'cierre_n': (len(CIERRE_FRASES) if v.c.get('cierre', False) else 0), 'placas': placas, 'sujeto': sujeto}
+    await q.evaluate('([a,b,c,d])=>init(a,b,c,d)', [J['tm'], J['D'], J['cap'], cfg]); return q
 async def foto(q, t):
     try: return base64.b64decode((await q.evaluate(f'shot({t})'))[23:])
     except Exception as e: sys.exit(f'escenas.js fallo en el segundo {t:.2f}: {str(e)[:500]}')

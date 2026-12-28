@@ -6,10 +6,12 @@ on:
     paths:
       - 'videos/**/guion.json'
       - 'videos/**/escenas.js'
+      - 'videos/**/blender_scene.py'
       - 'videos/**/voz.mp3'
       - 'videos/**/voz.wav'
       - 'videos/**/cancion.mp3'
       - 'scripts/**'
+      - 'assets/lienzo.html'
       - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
@@ -80,6 +82,28 @@ jobs:
           echo "Videos:"; cat /tmp/lista.txt
           echo "COUNT=$(wc -l < /tmp/lista.txt)" >> "$GITHUB_ENV"
 
+      - name: Cache Blender 4.5 LTS
+        if: hashFiles('videos/**/blender_scene.py') != ''
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender-4.5.18
+          key: blender-4.5.18-linux-x64
+
+      - name: Preparar Blender para render CPU
+        if: hashFiles('videos/**/blender_scene.py') != ''
+        shell: bash
+        run: |
+          BLENDER_DIR="$RUNNER_TEMP/blender-4.5.18"
+          if [ ! -x "$BLENDER_DIR/blender" ]; then
+            mkdir -p "$BLENDER_DIR"
+            curl --fail --location --retry 3 \
+              "https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz" \
+              --output "$RUNNER_TEMP/blender-4.5.18.tar.xz"
+            tar -xJf "$RUNNER_TEMP/blender-4.5.18.tar.xz" --strip-components=1 -C "$BLENDER_DIR"
+          fi
+          echo "$BLENDER_DIR" >> "$GITHUB_PATH"
+          "$BLENDER_DIR/blender" --version
+
       - name: Renderizar todos los videos
         run: |
           rm -rf salida && mkdir -p salida
@@ -93,6 +117,10 @@ jobs:
             set +e
             (
               exec </dev/null
+              if [ -f "$VIDEO/blender_scene.py" ]; then
+                echo "Renderizando placas Cycles CPU con Blender 4.5 LTS"
+                python scripts/render_blender.py "$VIDEO"
+              fi
               if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
                 echo "Hay voz -> tiempos reales"
                 python scripts/taller.py voz "$VIDEO"

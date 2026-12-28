@@ -253,7 +253,18 @@ const vineta=()=>{const G=g.createRadialGradient(540,880,520,540,900,1180);G.add
 const parpadeo=(t,t0,d=.26)=>{const q=(t-t0)/d;if(q>=1)return;const h=1-ss(0,1,Math.max(0,q));g.fillStyle='#1a0f16';g.beginPath();g.moveTo(-60,-60);g.lineTo(1140,-60);g.lineTo(1140,960*h);g.quadraticCurveTo(540,1180*h,-60,960*h);g.fill();g.beginPath();g.moveTo(-60,2000);g.lineTo(1140,2000);g.lineTo(1140,1930-960*h);g.quadraticCurveTo(540,1930-1180*h,-60,1930-960*h);g.fill()};
 const manosCel=(t,f,col='#3f6fae',col2='#2f568c')=>{const m=(x0,y0,x1,y1)=>{line(x0,y0,x1,y1,190,col);line(mix(x0,x1,.84),mix(y0,y1,.84),x1,y1,198,col2)};g.save();g.translate(0,Math.sin(t*1.7)*8);m(-60,2000,215,1420);m(1140,2000,865,1420);rr(300,560,480,860,60,'#12162a','#5b678f',12);g.save();g.beginPath();g.roundRect(322,584,436,812,44);g.clip();f&&f();g.restore();for(const q of[-1,1]){const X=540+q*262;ell(X,1300,74,120,'#f7bd95',q*.12);line(X-q*10,1230,X-q*78,1110,50,'#f7bd95');line(X-q*70,1122,X-q*80,1106,30,'#ffd9bd')}g.restore()};
 // ===== motor
-let CFG={};
+let CFG={},PLATES=[],SUBJECT=null;
+function placa(i,t,zoom=1.015,dx=0,dy=0){
+ const im=PLATES[i];if(!im||!im.complete)return false;
+ const z=zoom+.018*(.5+.5*Math.sin(t*.47+i*.61));
+ g.save();g.translate(W/2+dx+4*Math.sin(t*.37+i),H/2+dy+4*Math.cos(t*.31+i));g.scale(z,z);g.drawImage(im,-W/2,-H/2,W,H);g.restore();return true
+}
+function recorte(x,y,w,h,t=0){
+ if(!SUBJECT)return false;
+ const z=1+.012*Math.sin(t*1.15);
+ g.save();g.filter='blur(18px)';g.globalAlpha=.38;ell(x+w*.53,y+h*.91,w*.37,h*.045,'#061012');g.restore();
+ g.save();g.translate(x+w/2,y+h/2);g.scale(z,z);g.drawImage(SUBJECT,-w/2,-h/2,w,h);g.restore();return true
+}
 function finalAnimado(d,L){
  grad('#07172e','#0d4061');rays(540,830,16,1700,d*.035,'#5be3db',.08);glow(540,720,520,'50,200,210',.16);
  g.save();g.textAlign='center';g.textBaseline='middle';
@@ -271,6 +282,6 @@ function closingScene(t){
  g.save();g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='900 44px Montserrat';g.fillText('COMENTA · COMPARTE · SÍGUENOS',540,1080);g.restore();
 }
 function draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);if(t>=D){finalAnimado(t-D,CFG.dura_final);return}if(CFG.cierre_n&&SC(t)>=TM.length-CFG.cierre_n){closingScene(t);}else{escena(t);}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);caps(t)}
-async function init(tm,drop,cap,cfg){TM=tm;D=drop;CAP=cap;CFG=cfg;await Promise.all([600,700,800,900].map(f=>document.fonts.load(f+' 50px Montserrat','¿Áñ')));await document.fonts.ready}
+async function init(tm,drop,cap,cfg){const cargar=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('No se pudo cargar una imagen del render'));im.src=src});TM=tm;D=drop;CAP=cap;CFG=cfg;PLATES=await Promise.all((cfg.placas||[]).map(cargar));SUBJECT=cfg.sujeto?await cargar(cfg.sujeto):null;await Promise.all([600,700,800,900].map(f=>document.fonts.load(f+' 50px Montserrat','¿Áñ')));await document.fonts.ready}
 function shot(t){draw(t);return C.toDataURL('image/jpeg',.93)}
 </script>
