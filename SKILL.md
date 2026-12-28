@@ -70,7 +70,7 @@ Los segundos son estimados hasta que exista una voz grabada. No afirmes sincron�
 ## Reglas
 - **Nunca aceleres la voz.** Si queda largo, quita palabras al guion. El video entero debe durar entre 35 y 46 segundos.
 - La música está en silencio hasta el segundo 2, entra muy bajita y explota al terminar la última frase. El programa ya lo hace.
-- Tono serio e informativo de principio a fin: sin corazones, parejas, chistes ni comparaciones con "ella". El cierre es el CTA fijo de comenta/comparte/síguenos que ya dibuja el motor.
+- Tono serio e informativo de principio a fin: sin corazones en la explicación, parejas, chistes ni comparaciones con "ella". Si la referencia o el cierre del canal lleva un corazón, consérvalo solo como parte de ese CTA visual; no lo conviertas en evidencia o metáfora del dato. El cierre es el CTA fijo de comenta/comparte/síguenos que ya dibuja el motor.
 - Usa solo música, clips e imágenes que la persona pueda usar. Si quiere una canción conocida, recuérdale que la plataforma puede silenciar o no monetizar el video, y que es más seguro agregarla desde la biblioteca de TikTok o Instagram.
 - No dibujes personajes con dueño, logos ni personas reales.
 - No prometas vistas ni que será viral.
