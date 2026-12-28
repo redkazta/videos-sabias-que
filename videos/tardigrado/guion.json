@@ -1,0 +1,60 @@
+{
+  "titulo": "El tardígrado",
+  "gancho": "¿SABÍAS QUE…?",
+  "frases": [
+    "Cuando falta agua,|algunos tardígrados se encogen.",
+    "Forman un estado|llamado *tun.*",
+    "En esa forma|toleran la desecación.",
+    "Su actividad corporal|baja muchísimo.",
+    "No es una vida|sin límites.",
+    "El resultado depende|de especie y condiciones.",
+    "Si vuelve el agua,|pueden rehidratarse.",
+    "Entonces recuperan|su actividad normal.",
+    "Este proceso se llama|*anhidrobiosis.*",
+    "También pueden entrar|en otras criptobiosis.",
+    "Son resistentes,|pero no invulnerables.",
+    "Pequeños animales|con gran estrategia."
+  ],
+  "golpe_frase": 9,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.1
+    ],
+    [
+      "bip",
+      2,
+      0.25
+    ],
+    [
+      "aire",
+      4,
+      0.3
+    ],
+    [
+      "clic",
+      6,
+      0.35
+    ],
+    [
+      "pop",
+      8,
+      0.3
+    ],
+    [
+      "golpe",
+      10,
+      0.4
+    ]
+  ],
+  "voz": "voz.mp3",
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "TARDÍGRADO",
+  "dura_final": 6,
+  "cierre": true
+}

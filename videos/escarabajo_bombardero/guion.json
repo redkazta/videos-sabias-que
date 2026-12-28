@@ -1,0 +1,60 @@
+{
+  "titulo": "El escarabajo bombardero",
+  "gancho": "¿SABÍAS QUE…?",
+  "frases": [
+    "El escarabajo bombardero|tiene defensa *química.*",
+    "Guarda sustancias precursoras|por separado.",
+    "Cuando lo amenazan,|las mezcla.",
+    "La reacción ocurre|en una cámara especial.",
+    "Ahí produce|un aerosol irritante.",
+    "Lo expulsa|en pulsos cortos.",
+    "La cámara controla|el ritmo del rociado.",
+    "Puede orientar el chorro|hacia el atacante.",
+    "No es pólvora|ni una bomba.",
+    "Es química y anatomía|trabajando rápido.",
+    "El mecanismo protege|sus órganos internos.",
+    "Defensa pequeña,|ingeniería biológica."
+  ],
+  "golpe_frase": 9,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.1
+    ],
+    [
+      "bip",
+      2,
+      0.25
+    ],
+    [
+      "aire",
+      4,
+      0.3
+    ],
+    [
+      "clic",
+      6,
+      0.35
+    ],
+    [
+      "pop",
+      8,
+      0.3
+    ],
+    [
+      "golpe",
+      10,
+      0.4
+    ]
+  ],
+  "voz": "voz.mp3",
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "BOMBARDEO",
+  "dura_final": 6,
+  "cierre": true
+}

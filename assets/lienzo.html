@@ -254,61 +254,21 @@ const parpadeo=(t,t0,d=.26)=>{const q=(t-t0)/d;if(q>=1)return;const h=1-ss(0,1,M
 const manosCel=(t,f,col='#3f6fae',col2='#2f568c')=>{const m=(x0,y0,x1,y1)=>{line(x0,y0,x1,y1,190,col);line(mix(x0,x1,.84),mix(y0,y1,.84),x1,y1,198,col2)};g.save();g.translate(0,Math.sin(t*1.7)*8);m(-60,2000,215,1420);m(1140,2000,865,1420);rr(300,560,480,860,60,'#12162a','#5b678f',12);g.save();g.beginPath();g.roundRect(322,584,436,812,44);g.clip();f&&f();g.restore();for(const q of[-1,1]){const X=540+q*262;ell(X,1300,74,120,'#f7bd95',q*.12);line(X-q*10,1230,X-q*78,1110,50,'#f7bd95');line(X-q*70,1122,X-q*80,1106,30,'#ffd9bd')}g.restore()};
 // ===== motor
 let CFG={};
-function finalAnimado(d,L){ // final propio: palabra grande + corazon que late. Se puede redefinir en escenas.js
- grad('#1a0510','#5a1024');const b=1+.09*Math.exp(-((d*2.1)%1)*6),z=mix(2.2,1,back(d/.35));
- rays(540,900,18,1900,d*.12,'#ff4a6a',.14);glow(540,900,900,'255,60,90',.5*b);
- heart(540,900,3.1*b*Math.min(1,.4+back(d/.4)*.6),'#e8283c');
- g.save();g.translate(540,900);g.scale(z*b,z*b);let sz=230;g.font=`900 ${sz}px Montserrat`;const w=g.measureText(CFG.final_texto).width;if(w>940)sz*=940/w;txt(CFG.final_texto,0,0,sz,'#fff','900');g.restore();
- // ---- cierre: globo de dialogo con CTA energetico
- g.save();
- const ctaA=ss(.15,.55,d);
- if(ctaA>0){
-  g.globalAlpha=ctaA;
-  const CTA='Si te encantó este video, ¡recomiéndanos a tus amigos! Compártelo con alguien que necesite saberlo, síguenos para más datos curiosos y déjanos un comentario: ¿tú lo sabías? ¡Comenta, comparte y dale like! Nosotros traemos el dato, tú traes la curiosidad.';
-  let sz=44; g.font='800 '+sz+'px Montserrat';
-  const words=CTA.split(' '), lines=[]; let line='';
-  for(const w of words){ const t2=line?line+' '+w:w; if(g.measureText(t2).width>860 && line){ lines.push(line); line=w; } else line=t2; }
-  if(line)lines.push(line);
-  const lh=52, total=lines.length*lh, top=1110;
-  const bx=110, bw=W-220, bh=total+150;
-  // globo de dialogo sobre el hueco inferior
-  rr(bx, top-70, bw, bh, 46, 'rgba(255,250,240,.96)', 'rgba(232,40,60,.9)', 8);
-  // colita del globo (dialogo)
-  g.beginPath(); g.moveTo(300, top-72); g.lineTo(380, top-72); g.lineTo(340, top-160); g.closePath();
-  g.fillStyle='rgba(255,250,240,.96)'; g.fill();
-  // avatar que habla (circulo rojo + bocita animada)
-  const avY=top-70+46; const talk=.5+.5*Math.sin(d*18);
-  glow(170, avY, 180, '255,90,120', .4);
-  ell(170, avY, 56, 56, '#e8283c'); ell(170, avY+22, 22, 6+14*talk, '#7a1020');
-  for(const k2 of [-1,1]){ ell(170+k2*20, avY-14, 9, 11, '#fff'); ell(170+k2*20, avY-12, 5, 6, '#17132a'); }
-  // texto
-  lines.forEach((ln,i)=>{ g.font='800 '+sz+'px Montserrat'; g.fillStyle='#2a1020'; g.fillText(ln, W/2, top+i*lh); });
-  g.globalAlpha=1;
- }
- g.restore();
- const o=ss(L-.5,L-.05,d);if(o){g.fillStyle=`rgba(0,0,0,${o})`;g.fillRect(0,0,W,H)}
- const f=1-ss(0,.12,d);if(f){g.fillStyle=`rgba(255,255,255,${f})`;g.fillRect(0,0,W,H)}}
+function finalAnimado(d,L){
+ grad('#07172e','#0d4061');rays(540,830,16,1700,d*.035,'#5be3db',.08);glow(540,720,520,'50,200,210',.16);
+ g.save();g.textAlign='center';g.textBaseline='middle';
+ let z=112;g.font='900 '+z+'px Montserrat';while(g.measureText(CFG.final_texto||'DATO CURIOSO').width>850&&z>54){z-=4;g.font='900 '+z+'px Montserrat'}
+ g.fillStyle='#fff';g.fillText(CFG.final_texto||'DATO CURIOSO',540,690);
+ rr(88,1080,824,420,46,'rgba(8,25,48,.9)','rgba(91,227,219,.85)',6);
+ g.fillStyle='#ffe36a';g.font='900 42px Montserrat';g.fillText('¿YA LO SABÍAS?',540,1175);
+ g.fillStyle='#fff';g.font='900 46px Montserrat';g.fillText('COMENTA · COMPARTE',540,1290);g.fillText('· SÍGUENOS',540,1360);
+ g.fillStyle='#a7edec';g.font='700 28px Montserrat';g.fillText('Más datos curiosos, aquí.',540,1440);g.restore();
+ const o=ss(L-.45,L-.04,d);if(o){g.fillStyle='rgba(0,0,0,'+o+')';g.fillRect(0,0,W,H)}const f=1-ss(0,.12,d);if(f){g.fillStyle='rgba(255,255,255,'+f+')';g.fillRect(0,0,W,H)}
+}
 function closingScene(t){
- const k=SC(t), p=PR(k,t);
- grad('#18060f','#3d0c1f');
- rays(540,760,18,1900,t*.16,'#ff4a6a',.12);
- glow(540,840,700,'255,90,120',.32+.12*Math.sin(t*6));
- motes(t,26,'#ffd5dc',.3);
- const ic=[[300,640,'h'],[780,640,'s'],[300,900,'c'],[780,900,'f']];
- ic.forEach((a,i)=>{
-  const q=.6+.4*Math.sin(t*7+i*1.3), sc=1+.12*q;
-  g.save(); g.translate(a[0],a[1]); g.scale(sc,sc);
-  glow(0,0,150,'255,120,140',.4*q);
-  rr(-78,-78,156,156,40,'rgba(255,250,240,.95)','rgba(232,40,60,.9)',8);
-  if(a[2]==='h'){ heart(0,4,.42*q+.25,'#e8283c'); }
-  else if(a[2]==='s'){ poly([[10,-40],[-46,4],[-10,4],[-10,44],[46,-4],[10,-4]],'#e8283c'); }
-  else if(a[2]==='c'){ rr(-44,-34,88,58,22,'#e8283c'); poly([[-16,22],[16,22],[28,48]],'#e8283c'); ell(-20,-8,8,8,'#fff'); ell(0,-8,8,8,'#fff'); ell(20,-8,8,8,'#fff'); }
-  else { txt('+',0,4,96,'#e8283c','900'); }
-  g.restore();
- });
- const u=ss(0,.25,p); g.save(); g.globalAlpha=u;
- txt('¡COMPARTE, SÍGUENOS Y COMENTA!',540,1130,56,'#fffaf0','900');
- g.restore();
+ grad('#07172e','#0d4061');rays(540,820,16,1700,t*.04,'#5be3db',.08);
+ [['?',270],['↗',540],['+',810]].forEach(([s,x],i)=>{const q=1+.06*Math.sin(t*5+i);g.save();g.translate(x,820);g.scale(q,q);glow(0,0,120,'60,220,210',.22);rr(-70,-70,140,140,32,'rgba(10,35,60,.9)','rgba(91,227,219,.85)',5);g.fillStyle=i===0?'#ffe36a':'#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 84px Montserrat';g.fillText(s,0,0);g.restore()});
+ g.save();g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='900 44px Montserrat';g.fillText('COMENTA · COMPARTE · SÍGUENOS',540,1080);g.restore();
 }
 function draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);if(t>=D){finalAnimado(t-D,CFG.dura_final);return}if(CFG.cierre_n&&SC(t)>=TM.length-CFG.cierre_n){closingScene(t);}else{escena(t);}g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);caps(t)}
 async function init(tm,drop,cap,cfg){TM=tm;D=drop;CAP=cap;CFG=cfg;await Promise.all([600,700,800,900].map(f=>document.fonts.load(f+' 50px Montserrat','¿Áñ')));await document.fonts.ready}
