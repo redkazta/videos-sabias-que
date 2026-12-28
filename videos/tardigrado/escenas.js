@@ -1,4 +1,0 @@
-// Retry batch: conserva cada ruta durante el render en Actions.
-// Ilustración original: El tardígrado.
-function sujeto(t,q){glow(540,990,320,'80,210,230',.14);ell(540,1010,250,150,'#de9d93','#684d74',8);for(let i=0;i<4;i++){line(360+i*120,1110,320+i*120,1235,26,'#d88783');ell(320+i*120,1235,18,18,'#684d74')}for(const x of[470,610]){ell(x,960,23,27,'#fff');ell(x+3,964,11,15,'#20213a')}ell(825,770,45,60,'rgba(180,235,255,.2)','#d9f4ff',6);}
-function escena(t){const k=SC(t),p=PR(k,t),q=Math.max(0,Math.min(1,k/Math.max(1,TM.length-1)));grad('#25243d','#71609b');rays(540,900,16,1700,t*.035,'#d9f6ff',.08);for(let i=0;i<5;i++){line(90,620+i*250,990,620+i*250,3,'rgba(220,245,255,.18)')}sujeto(t,q);if(k%3===1){g.globalAlpha=.3;ell(540,990,300,230,'rgba(240,255,255,.08)','#dcfbff',4);g.globalAlpha=1}fadeOut(t)}
