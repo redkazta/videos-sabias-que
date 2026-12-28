@@ -15,6 +15,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
+from cierre import CIERRE_FRASES
+
+
 def limpio(s):
     return s.replace('*', '').replace('|', ' ')
 
@@ -43,7 +46,7 @@ def main():
         if a == '--rate' and i + 1 < len(args): rate = args[i + 1]
         if a == '--pitch' and i + 1 < len(args): pitch = args[i + 1]
 
-    frases = [limpio(f) for f in g['frases']]
+    frases = [limpio(f) for f in g['frases']] + ([limpio(f) for f in CIERRE_FRASES] if g.get('cierre', False) else [])
     texto = '\n\n'.join(frases)  # linea en blanco = pausa que taller.py usa para cortar
 
     salida = d / (g.get('voz') or 'voz.mp3')

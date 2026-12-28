@@ -1,0 +1,73 @@
+{
+ "titulo": "La luz de las luciérnagas",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|las *luciérnagas*|producen|su *propia*|luz?",
+  "Y *no* es|*caliente.*",
+  "Es *luz*|*fría.*",
+  "Tienen una|*sustancia*|llamada|*luciferina.*",
+  "Con *oxígeno*|y una *enzima*|la *hacen*|*brillar.*",
+  "Casi *no* genera|*calor,*|por eso|no se|*queman.*",
+  "Brillan *más*|de *noche*|sin *luna.*",
+  "De *día*|casi|*no* se|*ven.*",
+  "Cada *especie*|tiene|su *parpadeo.*",
+  "Como si|*hablara*|en *código.*",
+  "Su luz|*atrae*|a la *pareja*|y *avisa*|del *peligro.*",
+  "Los *científicos*|la *usan*|para|*investigar*|*enfermedades.*",
+  "Es *una*|*luz*|en el|*cuerpo.*",
+  "Y *existe*|desde|hace|*millones*|de *años.*",
+  "Un *pequeño*|*milagro*|que *brilla*|en la *noche.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [
+  [
+   "pop",
+   0,
+   0.1
+  ],
+  [
+   "bip",
+   2,
+   0.3
+  ],
+  [
+   "pop",
+   4,
+   0.3
+  ],
+  [
+   "aire",
+   6,
+   0.3
+  ],
+  [
+   "clic",
+   8,
+   0.4
+  ],
+  [
+   "baja",
+   10,
+   0.4
+  ],
+  [
+   "pop",
+   12,
+   0.4
+  ],
+  [
+   "golpe",
+   14,
+   0.5
+  ]
+ ],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "LUZ",
+ "dura_final": 8,
+ "cierre": true
+}

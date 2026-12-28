@@ -2,6 +2,7 @@
 """Taller de videos "¿Sabias que...?".  Uso:  python taller.py ORDEN carpeta_del_video
 ordenes: revisar | nuevo | texto | prueba | voz | hoja | cuadro | mezcla | video | todo"""
 import sys, os, json, base64, asyncio, subprocess, shutil, re
+from cierre import CIERRE_FRASES
 from math import gcd
 from pathlib import Path
 try: sys.stdout.reconfigure(encoding='utf-8')
@@ -30,14 +31,14 @@ def ff(*a):
 def limpio(s): return s.replace('*', '').replace('|', ' ')
 
 BASE = dict(titulo='', golpe_frase=None, frases=[], efectos=[], voz='voz.mp3', arreglos={}, cancion=None, cancion_golpe=None,
-            cancion_dura=None, final_clip=None, final_texto='AMOR', dura_final=8, gancho='¿SABÍAS QUE…?', dura_max=36.5)
+            cancion_dura=None, final_clip=None, final_texto='AMOR', dura_final=8, gancho='¿SABÍAS QUE…?', dura_max=55.0)
 class Video:
     def __init__(s, d):
         s.d = Path(d).resolve(); p = s.d/'guion.json'
         if not p.exists(): sys.exit(f'No existe {p}. Primero: python taller.py nuevo "{d}"')
         try: s.c = {**BASE, **json.loads(p.read_text(encoding='utf-8'))}
         except json.JSONDecodeError as e: sys.exit(f'guion.json tiene un error de escritura: {e}')
-        s.F = s.c['frases']; n = len(s.F)
+        s.F = s.c['frases'] + (CIERRE_FRASES if s.c.get('cierre', False) else []); n = len(s.F)
         if n < 4: sys.exit('guion.json necesita al menos 4 frases')
         s.g = s.c['golpe_frase'] if s.c['golpe_frase'] is not None else n-4
         if not 0 < s.g < n: sys.exit('golpe_frase debe ser el numero de la frase donde llega el golpe (la primera es 0)')
@@ -214,7 +215,7 @@ async def pagina(p, v, J):
     b = await abre(p); q = await b.new_page(); err = []; q.on('pageerror', lambda e: err.append(str(e)))
     await q.goto((AQUI/'assets'/'lienzo.html').as_uri()); await q.add_script_tag(content=(v.d/'escenas.js').read_text(encoding='utf-8'))
     if err: sys.exit('escenas.js tiene un error: '+err[0])
-    await q.evaluate('([a,b,c,d])=>init(a,b,c,d)', [J['tm'], J['D'], J['cap'], {k: v.c[k] for k in ('final_texto', 'dura_final', 'gancho')}]); return q
+    await q.evaluate('([a,b,c,d])=>init(a,b,c,d)', [J['tm'], J['D'], J['cap'], {**{k: v.c[k] for k in ('final_texto', 'dura_final', 'gancho')}, 'cierre_n': (len(CIERRE_FRASES) if v.c.get('cierre', False) else 0)}]); return q
 async def foto(q, t):
     try: return base64.b64decode((await q.evaluate(f'shot({t})'))[23:])
     except Exception as e: sys.exit(f'escenas.js fallo en el segundo {t:.2f}: {str(e)[:500]}')
