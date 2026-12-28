@@ -21,17 +21,29 @@ Corre `python SKILL/scripts/taller.py revisar`. Si falta algo, avisa qué vas a 
 
 1. **Tema.** Pregunta lo que falte: tema (o propón 5 datos) y si tiene canción propia.
 2. **Verifica el dato** en internet con dos fuentes confiables antes de escribir. Si no se confirma, cambia de dato. Dile las fuentes.
-3. **Guion.** Lee `referencias/guion.md`. Enséñaselo y espera su visto bueno: la voz puede costar créditos.
+3. **Guion y dirección.** Lee `referencias/guion.md`. Antes de producir, prepara un brief visual con el nivel de detalle de `ideas/abejas-y-el-cero.md`: una ficha global de estilo, guion numerado y una ficha de dirección por cada frase hablada. Enséñale el guion y espera su visto bueno: la voz puede costar créditos. No reduzcas la entrega a una sinopsis o una lista de temas.
 4. **Crea el video:** `taller.py nuevo videos/mi_tema` y llena `guion.json` (abajo está el formato).
-5. **Voz.** `taller.py texto videos/mi_tema` escribe `texto_para_la_voz.txt`. Lee `referencias/voz.md`. Pide una sola toma.
-   Mientras llega la voz puedes avanzar con `taller.py prueba …`, que inventa los tiempos.
+5. **Voz.** `taller.py texto videos/mi_tema` escribe `texto_para_la_voz.txt`. Lee `referencias/voz.md`. Pide una sola toma. Mientras llega la voz puedes avanzar con `taller.py prueba …`, que inventa los tiempos.
 6. **Tiempos reales:** `taller.py voz videos/mi_tema`. Revisa la lista: cada frase debe coincidir con su trozo. Si marca REVISAR, corrige con `arreglos`.
-7. **Animación.** Lee `referencias/dibujos.md` y mira `referencias/catalogo.jpg`. Escribe `escenas.js`: una escena distinta por frase, que muestre justo lo que se dice. Combina tercera y primera persona cuando ayude. `ejemplos/bateria/` es un video completo: úsalo como nivel de calidad, no lo copies.
-8. **Revisa con tus ojos:** `taller.py hoja videos/mi_tema` y abre `trabajo/hoja.jpg`. Corrige lo que se encime, se corte o no se entienda, y repite. No pases al video final sin esto.
+7. **Animación.** Lee `referencias/dibujos.md` y mira `referencias/catalogo.jpg`. Traduce el brief aprobado a `escenas.js`. Una frase hablada es una unidad narrativa, pero puede incluir cambios internos de plano cuando la frase contiene varias acciones. Muestra exactamente lo que se dice; el cambio visual importante debe coincidir con la palabra clave. `ejemplos/bateria/` es un video completo: úsalo como nivel de calidad, no lo copies.
+8. **Revisa con tus ojos:** `taller.py hoja videos/mi_tema` y abre `trabajo/hoja.jpg`. Comprueba que cada imagen se entiende sin audio, que no se repiten encuadres por comodidad y que nada se encime o corte. Corrige y repite. No pases al video final sin esto.
 9. **Final:** `taller.py mezcla videos/mi_tema` y luego `taller.py video videos/mi_tema`. Tarda alrededor de un minuto o más, según la computadora.
-10. **Entrega** el MP4, un texto corto para publicar y 3 o 4 hashtags del tema. Pídele que lo escuche completo: tú no puedes oírlo.
+10. **Entrega** el MP4, un texto corto para publicar, 3 o 4 hashtags del tema y las fuentes del dato. Pídele que lo escuche completo: tú no puedes oírlo.
 
 `taller.py cuadro videos/mi_tema 12.5 13` saca cuadros sueltos. `todo` corre voz, mezcla y video cuando `escenas.js` ya está revisado.
+
+## Brief visual obligatorio
+
+Antes de animar, concreta la intención visual para que otra persona o agente pueda ejecutarla sin adivinar. Por cada idea documenta:
+
+- **Promesa y límite factual:** qué aprenderá la audiencia y qué no se debe insinuar. Separa hallazgo, reconstrucción visual e inferencia.
+- **Ficha global:** formato, paleta, fondos, tratamiento de personajes y objetos, cámara, ritmo, continuidad, tipografía y zonas seguras. Usa la imagen de referencia que aporte la persona para orientar el cierre; describe lo que de hecho aparece en ella y no contradigas la referencia por una suposición.
+- **Guion final numerado:** conserva una frase por segmento de voz y marcas de énfasis compatibles con `guion.json`.
+- **Ficha por frase:** intervalo estimado; texto literal de voz; encuadre y composición; elementos en primer plano, medio y fondo; acción antes, durante y al final de la frase; movimiento de cámara; cambio de plano o transición con su segundo/ palabra gatillo; texto en pantalla; subtítulo; sonido; continuidad con la frase anterior; y error visual que debe evitarse.
+- **Correspondencia directa:** cada sustantivo o acción importante del audio debe tener representación visible. Si una frase enumera pasos, especifica un microplano por paso en el mismo segmento y el orden de aparición.
+- **Validación:** fuentes, advertencias de precisión, duración y una lista corta de control visual.
+
+Los segundos son estimados hasta que exista una voz grabada. No afirmes sincronía exacta antes de medir esa voz con el taller. No inventes elementos del catálogo de dibujos: cuando falte un objeto, define cómo construirlo con primitivas disponibles en `referencias/dibujos.md`.
 
 ## guion.json
 ```json
