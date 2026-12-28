@@ -26,7 +26,7 @@ function meWater(t){
     g.strokeStyle='rgba(168,249,246,.38)';g.lineWidth=2;g.stroke();
   }
 }
-function meTrain(t,abierto){
+function meTrain(t,abierto,estacion=false){
   meWater(t);
   mePol([[0,0],[1080,0],[910,395],[170,395]],'#22364c');
   mePol([[0,0],[170,395],[170,1180],[0,1600]],'#294959');
@@ -49,7 +49,7 @@ function meTrain(t,abierto){
     line(211,1090,870,1090,13,'#b7d6cd');
   }
   rr(260,270,560,74,14,'#101f34','#4e8997',4);
-  txt(abierto?'ARRECIFE · 00':'LÍNEA  •  ?  •  ARRECIFE',540,307,30,'#8cece0','800');
+  txt(estacion?'ESTACIÓN · 00':'LÍNEA  •  ?  •  ?',540,307,30,'#8cece0','800');
   for(let i=0;i<5;i++){
     line(540,1180,-250+i*400,1920,3,'rgba(130,187,186,.2)');
     line(0,1250+i*i*21,1080,1250+i*i*21,3,'rgba(130,187,186,.16)');
@@ -110,7 +110,14 @@ function escena(t){
     rr(-130,-230,260,370,25,'#305669','#8aaeb7',7);
     rr(-93,-185,186,265,16,'#153e59');g.restore();
   }else{
-    meTrain(t,open);
+    meTrain(t,open,k>=4);
+    if(k<=2){
+      const op=k<2?.72:.72*(1-p);
+      g.save();g.globalAlpha=op;
+      rr(190,440,700,650,28,'#353d59');
+      for(let i=0;i<4;i++)line(220+i*155,490,300+i*155,1030,12,'#566079');
+      g.restore();
+    }
     if(k===3){
       g.save();g.beginPath();g.roundRect(190,440,700,650,28);g.clip();
       meFish(mix(100,850,p),740,2.1,t,'#769baf');g.restore();
@@ -139,13 +146,13 @@ function escena(t){
     g.beginPath();g.ellipse(540,910,445,570,0,0,Math.PI*2);
     g.strokeStyle='#a4fff0';g.lineWidth=12;g.stroke();g.restore();
   }
-  if(k===14||k===15)pill(k===14?'¿BAJAS O TE QUEDAS?':'COMENTA TU DECISIÓN',C0(k),t);
+  if(k===14||k===15)pill(k===14?'¿REGRESAS O EXPLORAS?':'COMENTA TU DECISIÓN',C0(k),t);
   vineta();g.globalAlpha=1;
 }
 function finalAnimado(d,L){
   meCoral(d);meHand(820,1180,1.15);meTicket(680,1030,.8,true);
   rr(140,420,800,170,28,'#15384d','#8de6d4',5);
-  txt('¿BAJAS O TE QUEDAS?',540,480,49,'#e1fff3','900');
+  txt('¿REGRESAS O EXPLORAS?',540,480,49,'#e1fff3','900');
   txt('COMENTA TU DECISIÓN',540,545,32,'#ffd78d','800');
   vineta();const f=ss(L-.35,L,d);if(f){g.fillStyle='rgba(3,25,43,'+f+')';g.fillRect(0,0,1080,1920)}
 }

@@ -110,6 +110,21 @@ function diBorrador(x,y,s){
   rr(-72,-37,144,74,12,'#e58ca6','#9a5674',5);
   rr(-25,-36,51,72,4,'#678ba8','#49637d',4);g.restore();
 }
+function diMiradaAbajo(q){
+  // Vista de los propios pies y del asiento que se borra.
+  rr(0,900,1080,1020,0,'#f9efd8');
+  for(let i=0;i<15;i++)line(0,930+i*64,1080,930+i*64,3,'#c4d5d1');
+  line(110,900,110,1920,4,'#d49c9b');
+  g.save();g.globalAlpha=1-q;
+  diPol([[220,1080],[860,1080],[1010,1440],[70,1440]],'#5f8391','#385b6b',12);
+  line(150,1410,110,1730,25,'#415a70');
+  line(930,1410,970,1730,25,'#415a70');g.restore();
+  for(const x of [390,690]){
+    diPol([[x-55,1920],[x+50,1920],[x+35,1390],[x-32,1390]],'#425875','#283b54',6);
+    rr(x-45,1320,90,125,35,'#d6e3dc','#59717c',6);
+    line(x-24,1360,x+24,1360,5,'#78909a');
+  }
+}
 function escena(t){
   const k=SC(t),p=PR(k,t);
   const shake=k===8?Math.sin(t*36)*8:0;
@@ -137,6 +152,7 @@ function escena(t){
     }
   }
   g.restore();
+  if(k>=12)diMiradaAbajo(k===12?p:1);
   if(k<=3){
     const q=k===3?p:0;
     diMano(mix(800,570,q),mix(1140,1030,q),1.08);

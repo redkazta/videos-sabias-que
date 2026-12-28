@@ -55,6 +55,12 @@ function soBeam(q){
   g.save();g.globalAlpha=q*.28;
   soPol([[835,1110],[360,550],[790,460],[930,1100]],'#b6e7ff');g.restore();
 }
+function soOtraSombra(){
+  // El haz ilumina la pared y recorta una segunda silueta vertical.
+  soPol([[0,520],[330,710],[340,1090],[0,1410]],'#718293','#96b2c4',4);
+  g.save();g.translate(175,1020);g.transform(.85,-.18,0,1.08,0,0);
+  soSil(0,0,1.25,0,0);g.restore();
+}
 function escena(t){
   const k=SC(t),p=PR(k,t),apagado=k>=11;
   const on=k===10?Math.sin(t*35)>-.35:!apagado;
@@ -73,8 +79,7 @@ function escena(t){
   soSil(0,0,1.35,mov*7,k===8||k===9?1:0);g.restore();
   if(k>=13){
     // Una segunda figura se proyecta verticalmente en la pared.
-    g.save();g.translate(205,825);g.transform(.66,-.22,0,1,0,0);
-    soSil(0,0,1.5,0,0);g.restore();
+    soOtraSombra();
   }
   if(k<7){
     // La sombra se prolonga hacia la esquina antes de que avancemos.
@@ -96,7 +101,7 @@ function escena(t){
   vineta();
 }
 function finalAnimado(d,L){
-  soHall(0,false);soSil(200,850,1.3,0,0);soPhone(865,1160,1.1);
+  soHall(0,false);soBeam(.9);soOtraSombra();soPhone(865,1160,1.1);
   rr(150,425,780,170,30,'#25263b','#a2d9ef',5);
   txt('¿LA SIGUES O CIERRAS?',540,490,48,'#e9f7ff','900');
   txt('COMENTA TU DECISIÓN',540,552,32,'#ffd497','800');
