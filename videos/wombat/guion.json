@@ -1,0 +1,61 @@
+{
+  "titulo": "El wombat hace cubos",
+  "gancho": "¿SABÍAS QUE…?",
+  "frases": [
+    "¿*Sabías* que el wombat|produce heces en forma de *cubo?*",
+    "No se tallan|*después.*",
+    "Se forman|dentro del *intestino.*",
+    "Ocurre en|el tramo *final.*",
+    "La pared tiene zonas|de distinta *rigidez.*",
+    "Algunas zonas|ceden *más.*",
+    "Las contracciones empujan|el *material.*",
+    "Las partes rígidas avanzan|de manera *distinta.*",
+    "Así aparecen|caras planas y *esquinas.*",
+    "El equipo midió|el tejido y su *elasticidad.*",
+    "También simuló|las contracciones del *intestino.*",
+    "El modelo reprodujo|las *esquinas.*",
+    "Por qué evolucionó esa forma|aún no se *sabe.*"
+  ],
+  "golpe_frase": 11,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.1
+    ],
+    [
+      "bip",
+      2,
+      0.25
+    ],
+    [
+      "baja",
+      4,
+      0.25
+    ],
+    [
+      "clic",
+      7,
+      0.3
+    ],
+    [
+      "pop",
+      9,
+      0.3
+    ],
+    [
+      "golpe",
+      11,
+      0.35
+    ]
+  ],
+  "voz": "voz.mp3",
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "WOMBAT",
+  "dura_final": 5,
+  "cierre": false
+}
