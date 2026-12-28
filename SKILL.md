@@ -58,12 +58,23 @@ Los segundos son estimados hasta que exista una voz grabada. No afirmes sincron�
 
 ### Flujo Blender para GitHub Actions
 
-1. Crea `videos/mi_tema/blender_scene.py` con una escena de Blender por frase del guion. El script escribe `trabajo/plates/scene_00.jpg` en orden y sin texto horneado. La misma versión de Blender debe poder ejecutarlo localmente y en Actions.
-2. Usa Blender 4.5 LTS fijado en el workflow, Cycles CPU y dos hilos en el runner estándar. Denoise con OpenImageDenoise cuando la distribución oficial lo incluye. Produce láminas verticales 720×1280; el taller compone el MP4 final a 1080×1920. Sube las muestras solo si una placa de prueba muestra ruido.
-3. Corre `python scripts/render_blender.py videos/mi_tema`, después `python scripts/taller.py hoja videos/mi_tema`. El taller exige el mismo número de láminas que frases para no publicar un render a medias.
-4. Revisa `trabajo/hoja.jpg`. Si una escena está mal encuadrada, repetida, poco legible o visualmente floja, corrige Blender y vuelve a renderizar. Solo después corre `mezcla` y `video`.
+#### Dependencias y calidad para cada video
 
-El runner `ubuntu-latest` no es una máquina gráfica dedicada: no se debe asumir GPU. El modo background de Blender permite renderizar sin interfaz; las placas únicas por frase aprovechan Cycles sin pagar el coste de renderizar cientos de cuadros completos. Revisa las referencias oficiales al cambiar esta ruta: [Blender: renderizado por línea de comandos](https://docs.blender.org/manual/en/latest/advanced/command_line/render.html), [Cycles: muestreo y denoise](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html), [GitHub: hardware de runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+1. Cada carpeta `videos/mi_tema/` debe contener `guion.json`, `escenas.js`, `blender_scene.py` cuando haya escenas 3D y la voz o los insumos necesarios. Fija la versión de Blender en 4.5.18 LTS y conserva el mismo script para local y Actions.
+2. En el runner instala Python 3.12, las dependencias de `scripts/requisitos.txt`, `edge-tts`, Chromium con sus dependencias de sistema para Playwright y `ffmpeg`. Descarga Blender 4.5.18 una vez por runner y usa caché de Actions; no descargues el tarball para cada video.
+3. Renderiza una placa por frase en Cycles CPU, sin texto horneado. Usa OpenImageDenoise y 20 samples como punto de partida; solo aumenta samples si la hoja muestra ruido. No renderices la animación completa cuadro por cuadro en Cycles.
+4. Corre `python scripts/render_blender.py videos/mi_tema`, `python scripts/taller.py voz videos/mi_tema`, `python scripts/taller.py hoja videos/mi_tema`, `python scripts/taller.py mezcla videos/mi_tema` y `python scripts/taller.py video videos/mi_tema` en ese orden. Si no hay voz, genera una toma con `scripts/generar_voz.py` antes de medir los tiempos.
+5. Valida que la cantidad de placas coincida con frases, revisa `trabajo/hoja.jpg` y corrige escenas deficientes antes del video final. Comprueba que el MP4 sea H.264/AAC, 1080×1920, 30 fps, tenga audio y dure 35–46 segundos. No marques un lote como completo si falta un MP4 o una hoja.
+
+#### Lote de 20 videos
+
+Para un lote de 20, usa 20 carpetas independientes con temas distintos y completos. Verifica los 20 datos con fuentes confiables, termina los 20 briefs visuales y comprueba que cada carpeta tenga voz/guion/escenas y assets antes de enviar el batch. No reutilices el mismo dato con cambios cosméticos.
+
+El diseño recomendado para aprovechar CPU es un job de matriz por video, con `max-parallel: 4` y `fail-fast: false`. Cada job debe renderizar solo una carpeta, guardar sus archivos en su propio workspace y subir un artifact con nombre único. Un job final descarga los artifacts y arma un único ZIP con 20 MP4 y sus 20 hojas; conserva también una lista explícita de fallos. Cuatro jobs simultáneos permiten usar los cuatro vCPU de cada runner público sin lanzar veinte renders y competir por RAM dentro de una máquina.
+
+En el repo público, GitHub documenta `ubuntu-latest` con 4 CPU y 16 GB de RAM por runner. Configura Blender con 4 hilos por job y evita abrir más de un proceso Blender por runner; deja que el renderer y FFmpeg compartan esos recursos sin anidar pools que se sobreasignen. Con cuatro jobs simultáneos serían hasta 16 vCPU agregados, condicionado a la concurrencia disponible. Si el repo pasa a privado, revisa de nuevo el hardware: la referencia estándar de Linux privado lista 2 CPU y 8 GB. Consulta la [referencia oficial de runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) y la [matriz de jobs y max-parallel](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations) antes de cambiar límites.
+
+**Estado actual del repo:** `.github/workflows/render.yml` acepta `todos` y empaqueta un ZIP, pero hoy recorre las carpetas en serie; `scripts/render_blender.py` invoca Blender con 2 hilos. Este cambio de Markdown deja especificado el diseño del lote paralelo, pero no modifica cómo corre Actions ni satura por sí solo el CPU. Para activarlo después hay que cambiar el workflow a matriz y pasar el conteo de hilos al wrapper. No afirmes que los 20 videos corrieron en paralelo hasta que ese YAML exista y Actions lo confirme.
 
 ## guion.json
 ```json
