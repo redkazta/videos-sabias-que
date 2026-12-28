@@ -1,0 +1,31 @@
+{
+ "titulo": "La danza de las abejas",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* que|las abejas se *explican*|dónde hay *flores?*",
+  "Cuando una encuentra|comida, vuelve|a la *colmena.*",
+  "Y empieza a moverse|frente a las *otras.*",
+  "No es un baile|porque sí.",
+  "La dirección de sus|vueltas sigue|la posición del *sol.*",
+  "Y cuánto dura|el meneo|les dice la *distancia.*",
+  "Así, las demás|pueden salir|a buscar ese *lugar.*",
+  "Sin mapa.",
+  "Sin palabras.",
+  "Solo con una danza|que alguien tuvo|que *aprender.*",
+  "Igual que *tú,*",
+  "cuando le enseñaste|exactamente cómo|*quererte.*",
+  "Ella entendió|cada señal.",
+  "Y aun así…",
+  "voló hacia *otro.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [["pop",0,0.1],["bip",1,0.2],["clic",2,0.2],["aire",5,0.3],["pop",7,0.2],["golpe",10,0.3],["golpe",14,0.1]],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "OTRO",
+ "dura_final": 8
+}
