@@ -1,0 +1,73 @@
+{
+  "titulo": "Las chanclas taxi",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías si tus *chanclas* fueran taxis?",
+    "Sales de casa con calcetines.",
+    "¡Tus *chanclas* prenden los faros!",
+    "Una te grita, ¡suba, joven!",
+    "Te subes y arrancan solitas.",
+    "Cada paso te lleva una cuadra.",
+    "En dos pasos llegas a la *playa*.",
+    "El pasaje cuesta un *calcetín*.",
+    "Le pagas con el izquierdo.",
+    "La chancla lo usa de bandera.",
+    "Pides viaje de regreso.",
+    "Ahora cobran el otro *calcetín*.",
+    "¡Y ya te está dando frío!",
+    "La *playa* se queda sin taxis.",
+    "¿Pagas o caminas descalzo?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 12,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.2
+    ],
+    [
+      "bip",
+      2,
+      0.2
+    ],
+    [
+      "aire",
+      4,
+      0.2
+    ],
+    [
+      "golpe",
+      6,
+      0.2
+    ],
+    [
+      "toc",
+      8,
+      0.2
+    ],
+    [
+      "reloj",
+      11,
+      0.2
+    ],
+    [
+      "baja",
+      13,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-1%",
+    "pitch": "+10Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}

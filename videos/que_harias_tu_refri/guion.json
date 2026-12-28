@@ -1,0 +1,73 @@
+{
+  "titulo": "El banco del refrigerador",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías si tu refri fuera un banco de *hielo*?",
+    "Abres buscando agua.",
+    "Un *pingüino* te da turno.",
+    "Hay fila de *pingüino*s con corbata.",
+    "El cajero pide un depósito.",
+    "Mete un *hielo* en la ranura.",
+    "¡Te devuelve diez *cubitos*!",
+    "Los guardas en tu vaso.",
+    "Entonces llega el *gerente*.",
+    "Dice que la tasa es de congelación.",
+    "Tu cocina se llena de nieve.",
+    "El vaso empieza a patinar.",
+    "El *pingüino* te ofrece una tarjeta.",
+    "Dice, incluye verano sin intereses.",
+    "¿Aceptas o cierras el refri?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 12,
+  "efectos": [
+    [
+      "aire",
+      0,
+      0.2
+    ],
+    [
+      "pop",
+      2,
+      0.2
+    ],
+    [
+      "toc",
+      5,
+      0.2
+    ],
+    [
+      "bip",
+      6,
+      0.2
+    ],
+    [
+      "golpe",
+      9,
+      0.2
+    ],
+    [
+      "baja",
+      10,
+      0.2
+    ],
+    [
+      "pop",
+      12,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-2%",
+    "pitch": "+7Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}

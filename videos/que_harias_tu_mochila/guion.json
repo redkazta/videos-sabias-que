@@ -1,0 +1,73 @@
+{
+  "titulo": "La mochila se gradúa",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías si tu *mochila* se graduara antes que tú?",
+    "Llegas a clase medio dormido.",
+    "Tu *mochila* se pone un birrete.",
+    "Saca un *diploma* de la bolsa.",
+    "¡La maestra le aplaude!",
+    "Tú intentas sentarte.",
+    "La *mochila* ocupa tu silla.",
+    "Te entrega toda la *tarea*.",
+    "¡Ahora tú eres su *mochila*!",
+    "Se abre y saca una laptop.",
+    "Te pone una calificación.",
+    "Dice que reprobaste cargarla.",
+    "Te pide firmar el *diploma*.",
+    "Pero tiene tu nombre tachado.",
+    "¿Le quitas el *birrete* o negocias?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 12,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.2
+    ],
+    [
+      "aire",
+      2,
+      0.2
+    ],
+    [
+      "toc",
+      3,
+      0.2
+    ],
+    [
+      "golpe",
+      6,
+      0.2
+    ],
+    [
+      "bip",
+      10,
+      0.2
+    ],
+    [
+      "reloj",
+      12,
+      0.2
+    ],
+    [
+      "baja",
+      13,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-1%",
+    "pitch": "+9Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}
