@@ -1,3 +1,4 @@
+// Retry batch: conserva cada ruta durante el render en Actions.
 // Ilustración original: La rana de cristal.
 function sujeto(t,q){glow(540,990,320,'80,210,230',.14);ell(540,1000,220,140,'rgba(117,232,178,.35)','#baffd8',10);ell(360,900,85,75,'#51bf83');ell(720,900,85,75,'#51bf83');ell(400,865,28,30,'#ffdc60');ell(680,865,28,30,'#ffdc60');ell(410,870,11,14,'#172238');ell(690,870,11,14,'#172238');ell(540,1060,36,28,q>.5?'#bd3955':'rgba(185,50,70,.18)');line(400,1080,270,1180,28,'#51bf83');line(680,1080,810,1180,28,'#51bf83');}
 function escena(t){const k=SC(t),p=PR(k,t),q=Math.max(0,Math.min(1,k/Math.max(1,TM.length-1)));grad('#0b4039','#398d68');rays(540,900,16,1700,t*.035,'#d9f6ff',.08);for(let i=0;i<5;i++){line(90,620+i*250,990,620+i*250,3,'rgba(220,245,255,.18)')}sujeto(t,q);if(k%3===1){g.globalAlpha=.3;ell(540,990,300,230,'rgba(240,255,255,.08)','#dcfbff',4);g.globalAlpha=1}fadeOut(t)}

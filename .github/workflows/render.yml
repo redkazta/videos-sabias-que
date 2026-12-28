@@ -92,6 +92,7 @@ jobs:
             echo "=================================================="
             set +e
             (
+              exec </dev/null
               if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
                 echo "Hay voz -> tiempos reales"
                 python scripts/taller.py voz "$VIDEO"
