@@ -15,18 +15,18 @@
 - **Continuidad:** la misma abeja melífera durante todo el video, seis patas, antenas y alas translúcidas; conservar escala, franjas y orientación entre tomas. Tarjetas crema del mismo tamaño.
 - **Regla visual:** “vacía” significa superficie sin marcas. Nunca poner un cero impreso dentro de la tarjeta vacía. Si aparece el símbolo 0, será una explicación gráfica para la audiencia y estará separado de la abeja.
 - **Cámara y ritmo:** alternar macro, cenital y plano general; un cambio de composición por cada frase y microcortes durante enumeraciones. Movimiento lento y legible; el punto importante de cada frase aparece al decir la palabra clave.
-- **Cierre:** usar el CTA gráfico automático del canal. La referencia compartida muestra fondo rojo con rayos, corazón grande, título “PEZ ARQUERO” y tarjeta CTA; conservar legibilidad, jerarquía y márgenes seguros, sin reutilizar ese título ni cubrir el texto. Para esta idea, el CTA de la plantilla debe quedar entero y no duplicarse con otro llamado manual.
+- **Cierre:** usar el CTA gráfico automático del canal. La referencia compartida muestra fondo rojo con rayos, corazón grande, título “PEZ ARQUERO” y tarjeta CTA; conservar esa jerarquía gráfica para el cierre, sin reutilizar el título ni tapar o cortar el texto. Para esta idea, el CTA de la plantilla debe quedar entero y no duplicarse con otro llamado manual.
 
-## Guion de voz (14 segmentos, 94 palabras)
+## Guion de voz (14 segmentos, 93 palabras)
 
 1. ¿Una abeja puede elegir una tarjeta vacía?
 2. Investigadores la entrenaron para escoger menos.
-3. Primero vio tarjetas con uno a seis puntos.
+3. Vio tarjetas con uno a seis puntos.
 4. Aprendió a escoger menos.
 5. Después cambiaron la prueba.
 6. Luego vio puntos y una tarjeta vacía.
 7. Nunca la había visto en el entrenamiento.
-8. En la prueba, el grupo eligió vacío más que al azar.
+8. El grupo escogió vacío por encima del azar.
 9. En la comparación, vacío quedó debajo de uno.
 10. Los investigadores relacionaron esa elección con el cero.
 11. Eso no significa que piense como nosotros.
@@ -34,7 +34,7 @@
 13. No leyó el símbolo cero: eligió el conjunto vacío.
 14. ¿Te lo imaginabas?
 
-**Nota de duración:** mantener pausas naturales; la voz termina antes del cierre CTA. El texto hablado suma 94 palabras; ajustar las pausas y, si se pasa del límite total de 46 s, recortar texto antes de grabar. No acelerar la voz. El cierre gráfico automático dura ocho segundos; no añadir una segunda frase de “comenta, comparte y síguenos”.
+**Nota de duración:** mantener pausas naturales; la voz termina antes del cierre CTA. El texto hablado suma 93 palabras; ajustar las pausas y, si se pasa del límite total de 46 s, recortar texto antes de grabar. No acelerar la voz. El cierre gráfico automático dura ocho segundos; no añadir una segunda frase de “comenta, comparte y síguenos”.
 
 ## Storyboard de producción, frase por frase
 
@@ -59,7 +59,7 @@ Los códigos de tiempo son bloqueos estimados. Después de grabar, volver a ancl
 - **Evitar:** mostrar una ecuación o sugerir que la abeja habla o cuenta en voz alta.
 
 ### 3 · Rango usado en entrenamiento · 0:05–0:08
-- **Voz:** “Primero vio tarjetas con uno a seis puntos.”
+- **Voz:** “Vio tarjetas con uno a seis puntos.”
 - **Plano:** cenital; seis tarjetas aparecen en cuadrícula de dos por tres.
 - **Acción:** revelar 1, 2, 3, 4, 5 y 6 puntos en ese orden. Un destello discreto recorre cada tarjeta; puntos grandes, separados y contables.
 - **Cámara/corte:** seis microcortes al ritmo de la lista; sostener cada tarjeta el tiempo suficiente para distinguirla.
@@ -103,7 +103,7 @@ Los códigos de tiempo son bloqueos estimados. Después de grabar, volver a ancl
 - **Evitar:** sugerir que nunca antes había visto una superficie blanca; la novedad se refiere a esa opción sin elementos dentro de la tarea.
 
 ### 8 · Resultado · 0:16–0:19
-- **Voz:** “En la prueba, el grupo eligió vacío más que al azar.”
+- **Voz:** “El grupo escogió vacío por encima del azar.”
 - **Plano:** esquema del laberinto en Y con rutas a la tarjeta de tres puntos y a la vacía.
 - **Acción:** una abeja recorre la ruta de la tarjeta vacía. Al aterrizar, aparece un gráfico simple: mitad como línea de azar y una barra de resultado un poco encima.
 - **Cámara/corte:** seguir el vuelo; cortar al indicador solo después de que la abeja llega.
