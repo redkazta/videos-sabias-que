@@ -1,0 +1,31 @@
+{
+ "titulo": "El hielo que flota",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|el *hielo*|siempre *flota?*",
+  "Aunque *parezca*|una cosa|*cualquiera…*",
+  "es *más* *ligero*|que el agua|*misma.*",
+  "Mientras *se* congela|se *expande*|y ocupa *más* espacio.",
+  "Por eso las *botellas*|llenas al *abrir*|una *noche* fría|pueden *reventar.*",
+  "Y por eso|el *hielo*|se queda *arriba.*",
+  "En los *océanos*|flota encima|como una *tapa.*",
+  "Debajo|se guarda|lo *importante.*",
+  "Lo que *nadie*|*ve.*",
+  "Lo que *pesa*|más.",
+  "*Igual* que *tú,*",
+  "cuando *decías*|que estabas *bien…*",
+  "lo *frágil*|se quedaba|*adentro.*",
+  "Y *nadaba*|en *silencio.*",
+  "Nadie lo *notó.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "POR DENTRO",
+ "dura_final": 8
+}

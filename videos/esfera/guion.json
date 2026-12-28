@@ -1,0 +1,31 @@
+{
+ "titulo": "El mismo sitio",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|mientras|el *universo*|avanza|por *ahí…*",
+  "tú|*nunca*|estás|en el mismo|*sitio.*",
+  "Ni *un*|segundo.",
+  "Ni *ahora.*",
+  "Todo|se|*mueve*|siempre.",
+  "La *Tierra*|gira.",
+  "El sol|gira.",
+  "La *galaxia*|vuela.",
+  "Y *tú*|con ella.",
+  "Nunca|*dejas*|de|*moverte.*",
+  "*Igual* que|tu|vida|con|*ella:*",
+  "aunque|*tú*|creías|que|*nada*|cambiaba…",
+  "todo|se|*movía*|sin|que|lo|*vieras.*",
+  "Y cuando|te|*distecuidas|*ya|era|*tarde.",
+  "Ya|había|*cambiado*|todo."
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "Y VOLVÍAS",
+ "dura_final": 8
+}

@@ -1,0 +1,31 @@
+{
+ "titulo": "La sensación",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|cuando *te* *ahogas*|tu *cuerpo*|entra|en *pánico*|y…",
+  "después|*se* *calma?*",
+  "El *cerebro*|deja de|*pelear.*",
+  "Deja de|*luchar*|un rato.",
+  "Y ahí|viene|lo más|*raro.*",
+  "Una *sensación*|de *paz.*",
+  "De que *todo*|está|*bien.*",
+  "Y *luego…*|nada.",
+  "El *cuerpo*|solo|se *rinde.*",
+  "No *pelea*|más.",
+  "*Igual* que|el día|que te|*dejó*|*ella…*",
+  "Primero|*duele*|mucho,|mucho.",
+  "Pero un *día*|ya|*no*|duele|*igual.*",
+  "Y te *asustas*|de lo|*tranquilo*|que|estás.",
+  "Y te *acostumbras.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "NO LO DICES",
+ "dura_final": 8
+}

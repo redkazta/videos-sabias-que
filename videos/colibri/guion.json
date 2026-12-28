@@ -1,0 +1,31 @@
+{
+ "titulo": "El colibrí",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|el *colibrí*|tiene el corazón|*más* grande de *todos?*",
+  "Late hasta *mil* *doscientas*|veces por *minuto.*",
+  "Cuando se *asusta*|puede latir|aún *más* *rápido.*",
+  "Para *bombear* tanta sangre|duerme *colgado,*|boca *abajo…*",
+  "Así su corazón|descansa|un *momento.*",
+  "Pero cuando *vuela*|gasta *tanto*|que necesita comer|todo el *día.*",
+  "Por eso *vive*|a la *mantenida*|siempre *cerca*|de las *flores.*",
+  "Y *mira* lo que *hace*|cuando alguien|le *gusta.*",
+  "No se *aleja*|de su *lado.*",
+  "Le *lleva*|lo que *encuentra.*",
+  "*Igual* que *tú,*",
+  "con la persona|que *querías…*",
+  "Siempre *cerca,*|siempre *dando,*",
+  "Sin que *nadie*|lo *viera.*",
+  "*Sí* te *quería.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "AMOR",
+ "dura_final": 8
+}

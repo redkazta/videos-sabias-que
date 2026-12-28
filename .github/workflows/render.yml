@@ -9,13 +9,14 @@ on:
       - 'videos/**/voz.mp3'
       - 'videos/**/voz.wav'
       - 'videos/**/cancion.mp3'
+      - 'scripts/**'
       - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
       video:
-        description: 'Carpeta del video (ej: videos/bateria)'
-        required: true
-        default: 'videos/bateria'
+        description: 'Carpeta(s) de video: "todos" o "videos/mi_tema" (o varias separadas por coma)'
+        required: false
+        default: 'todos'
 
 permissions:
   contents: write
@@ -23,31 +24,13 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Detectar carpeta del video
-        id: detect
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            VID="${{ github.event.inputs.video }}"
-          else
-            VID=""
-            for f in $(git diff --name-only ${{ github.event.before }} ${{ github.sha }}); do
-              case "$f" in
-                videos/*/*) d=$(echo "$f" | cut -d/ -f1-2); [ -f "$d/guion.json" ] && VID="$d" ;;
-              esac
-            done
-            [ -z "$VID" ] && VID="videos/bateria"
-          fi
-          echo "VIDEO=$VID" >> "$GITHUB_ENV"
-          echo "NOMBRE=$(basename "$VID")" >> "$GITHUB_ENV"
-          echo "Detectado: $VID"
 
       - name: Instalar Python
         uses: actions/setup-python@v5
@@ -69,74 +52,109 @@ jobs:
       - name: Revisar entorno
         run: python scripts/taller.py revisar
 
-      - name: Listar carpeta del video
-        run: ls -la "$VIDEO"
-
-      - name: Generar voz (si falta voz.mp3)
+      - name: Detectar videos a renderizar
+        id: detect
         run: |
-          if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
-            echo "Ya hay voz, no genero"
+          echo "== Detectando videos =="
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            IN="${{ github.event.inputs.video }}"
+            if [ "$IN" = "todos" ] || [ -z "$IN" ]; then
+              find videos -mindepth 1 -maxdepth 1 -type d | sort > /tmp/lista.txt
+            else
+              echo "$IN" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | while read v; do
+                case "$v" in
+                  videos/*) echo "$v" ;;
+                  *) echo "videos/$v" ;;
+                esac
+              done > /tmp/lista.txt
+            fi
           else
-            echo "Sin voz -> generando con edge-tts"
-            python scripts/generar_voz.py "$VIDEO"
+            # en push: solo las carpetas de video que cambiaron en este push
+            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" \
+              | awk -F/ '/^videos\/[^\/]+\//{print $1"/"$2}' | sort -u \
+              | while read d; do [ -f "$d/guion.json" ] && echo "$d"; done > /tmp/lista.txt
+            if [ ! -s /tmp/lista.txt ]; then
+              find videos -mindepth 1 -maxdepth 1 -type d | sort > /tmp/lista.txt
+            fi
           fi
+          echo "Videos:"; cat /tmp/lista.txt
+          echo "COUNT=$(wc -l < /tmp/lista.txt)" >> "$GITHUB_ENV"
 
-      - name: Tiempos (voz real si existe, si no prueba)
+      - name: Renderizar todos los videos
         run: |
-          if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
-            echo "Hay voz -> tiempos reales"
-            python scripts/taller.py voz "$VIDEO"
-          else
-            echo "Sin voz -> tiempos de prueba"
-            python scripts/taller.py prueba "$VIDEO"
+          rm -rf salida && mkdir -p salida
+          fallos=0
+          while read VIDEO; do
+            [ -z "$VIDEO" ] && continue
+            NOMBRE=$(basename "$VIDEO")
+            echo "=================================================="
+            echo ">>> Renderizando: $VIDEO ($NOMBRE)"
+            echo "=================================================="
+            set +e
+            (
+              if [ -f "$VIDEO/voz.mp3" ] || [ -f "$VIDEO/voz.wav" ]; then
+                echo "Hay voz -> tiempos reales"
+                python scripts/taller.py voz "$VIDEO"
+              else
+                echo "Sin voz -> generando con edge-tts"
+                python scripts/generar_voz.py "$VIDEO"
+                python scripts/taller.py voz "$VIDEO"
+              fi
+              python scripts/taller.py hoja "$VIDEO"
+              python scripts/taller.py mezcla "$VIDEO"
+              python scripts/taller.py video "$VIDEO"
+            )
+            rc=$?
+            set -e
+            if [ $rc -ne 0 ]; then
+              echo "FALLO al renderizar $VIDEO (codigo $rc)"
+              fallos=$((fallos+1))
+              echo "$NOMBRE" >> /tmp/fallos.txt
+              continue
+            fi
+            MP4=$(ls "$VIDEO"/*.mp4 2>/dev/null | head -1)
+            if [ -n "$MP4" ]; then
+              cp "$MP4" "salida/$NOMBRE.mp4"
+              [ -f "$VIDEO/trabajo/hoja.jpg" ] && cp "$VIDEO/trabajo/hoja.jpg" "salida/$NOMBRE.hoja.jpg" || true
+              echo "OK $NOMBRE -> salida/$NOMBRE.mp4"
+            else
+              echo "No se produjo MP4 para $VIDEO"
+              fallos=$((fallos+1))
+              echo "$NOMBRE (sin mp4)" >> /tmp/fallos.txt
+            fi
+          done < /tmp/lista.txt
+          echo "FALLOS=$fallos" >> "$GITHUB_ENV"
+          echo "--- Contenido de salida ---"
+          ls -la salida || true
+
+      - name: Empaquetar todo en un solo ZIP
+        if: always()
+        run: |
+          if [ -d salida ]; then
+            python -c "import zipfile, pathlib; out=pathlib.Path('videos-render.zip'); z=zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED); [z.write(f,f.name) for f in sorted(pathlib.Path('salida').glob('*'))]; z.close(); print('ZIP creado:', out, out.stat().st_size, 'bytes')"
           fi
+          ls -la videos-render.zip 2>/dev/null || echo "Sin zip"
 
-      - name: Hoja de escenas
-        run: python scripts/taller.py hoja "$VIDEO"
-
-      - name: Mezcla de audio
-        run: python scripts/taller.py mezcla "$VIDEO"
-
-      - name: Render final (MP4)
-        run: python scripts/taller.py video "$VIDEO"
-
-      - name: Subir hoja de escenas (artifact)
+      - name: Subir ZIP (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hoja-escenas-${{ env.NOMBRE }}
-          path: ${{ env.VIDEO }}/trabajo/hoja.jpg
+          name: videos-render
+          path: videos-render.zip
           if-no-files-found: ignore
-
-      - name: Subir MP4 (artifact)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: video-${{ env.NOMBRE }}
-          path: ${{ env.VIDEO }}/*.mp4
-          if-no-files-found: ignore
-
-      - name: Publicar MP4 como asset de Release (ver/descargar en el navegador)
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          MP4=$(ls "$VIDEO"/*.mp4 2>/dev/null | head -1)
-          if [ -z "$MP4" ]; then echo "No hay MP4, no creo release"; exit 0; fi
-          TAG="render-${NOMBRE}-$(date +%Y%m%d-%H%M%S)"
-          echo "Release tag: $TAG"
-          gh release create "$TAG" "$MP4" \
-            --title "Video: ${NOMBRE}" \
-            --notes "Render automatico de ${VIDEO} (commit ${{ github.sha }}). MP4 adjunto como asset." \
-            --latest
-          echo "RELEASE=$TAG" >> "$GITHUB_ENV"
 
       - name: Resumen
         if: always()
         run: |
-          echo "## Resultado" >> $GITHUB_STEP_SUMMARY
-          echo "- Video: \`$VIDEO\`" >> $GITHUB_STEP_SUMMARY
-          echo "- Artifacts: pestaña Actions → este run → sección Artifacts" >> $GITHUB_STEP_SUMMARY
-          if [ -n "$RELEASE" ]; then
-            echo "- Release: https://github.com/${{ github.repository }}/releases/tag/$RELEASE" >> $GITHUB_STEP_SUMMARY
-          fi
+          {
+            echo "## Resultado del batch"
+            echo "- Videos procesados: latest run en Actions"
+            echo "- Artifact: \`videos-render\` (un solo ZIP con todos los MP4 + hojas)"
+            if [ -f /tmp/fallos.txt ]; then
+              echo ""
+              echo "### Con fallos"
+              echo '```'
+              cat /tmp/fallos.txt
+              echo '```'
+            fi
+          } >> $GITHUB_STEP_SUMMARY

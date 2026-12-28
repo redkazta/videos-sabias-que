@@ -1,0 +1,31 @@
+{
+ "titulo": "El dolor",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|el|*dolor*|de|*corazón*|existe|de|verdad?*",
+  "No|es|*una*|frase.",
+  "Es|tu|*cerebro*|*sintiendo*|que|*algo*|muy|*grande*|te|*falta.*",
+  "Por eso|a|veces|*duele*|en|el|*pecho.*",
+  "El|*mismo*|*lugar*|que|la|*tristeza.*",
+  "Y|no|se|*ve*|en|ninguna|*radiografía.*",
+  "Pero|se|*siente.*",
+  "Mucho.",
+  "Y|te|*acompaña*|días.",
+  "Y|noches.",
+  "*Igual*|que|ella|cuando|se|*fue*|de|tu|*vida…*",
+  "se|te|*quedó*|un|*hueco.*",
+  "Que|nadie|*llena*|igual.",
+  "Aunque|lo|*intentes.*",
+  "Aunque|te|*digas*|que|*ya*|pasó."
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "TERMINÓ",
+ "dura_final": 8
+}

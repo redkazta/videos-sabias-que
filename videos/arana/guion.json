@@ -1,0 +1,31 @@
+{
+ "titulo": "La tela de la araña",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|la|*tela*|de|una|*araña*|es|más|*fuerte*|que el|*acero?*",
+  "Sí,|en|*serio.*",
+  "Aguanta|*peso*|y|aun|así|es|*ligera*|como|el|*aire.*",
+  "Y|*ella*|la|*teje*|siempre|igual.|",
+  "Sin|*prisa.*",
+  "Sin|*mirar*|mucho.",
+  "Hilos|*uno*|sobre|*otro.*",
+  "Hasta|que|*todo*|queda|*de*|*pie*|solo.",
+  "Y|*espera.*",
+  "Actúa|*cuando*|llegue|algo.|",
+  "Nunca|*sale*|a|*buscar*|nada.",
+  "*Igual* que|ella|cuando|*tejió*|su|*vida…*",
+  "Siempre|*al*|*centro*|de|*todo.*",
+  "Y|*tú*|siempre|al|*borde.*",
+  "Al *borde.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "NO LO DICE",
+ "dura_final": 8
+}

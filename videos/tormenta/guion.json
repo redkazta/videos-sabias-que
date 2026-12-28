@@ -1,0 +1,31 @@
+{
+ "titulo": "La tormenta",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|en una *tormenta*|*caen* rayos|en el mismo|*lugar?*",
+  "Muchos *rayos*|*bajan*|por el *mismo*|*camino.*",
+  "Porque ese *camino*|ya está|*abierto.*",
+  "Es el más *fácil*|para *bajar.*",
+  "Por eso la *siguiente* vez|usa|el mismo|*puente.*",
+  "Y otra *vez.*",
+  "Una *y* otra.",
+  "Mucha *gente*|se *asusta*|con tanto *ruido.*",
+  "Pero el *cielo*|solo hace|lo más|*fácil.*",
+  "Siempre el *camino*|que *ya* existe.",
+  "*Igual* que *ella,*",
+  "cuando le *gustaba*|volver|a tu|*puerta…*",
+  "Era el *lugar*|que ya|*conocía.*",
+  "Y aunque|cayera|*hondo*|no era|*malo*|para ella.",
+  "Era *seguro.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "Y SE QUEDÓ",
+ "dura_final": 8
+}

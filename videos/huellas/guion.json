@@ -1,0 +1,31 @@
+{
+ "titulo": "Las huellas digitales",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|tus *huellas*|son *únicas?*",
+  "Ni siquiera|un *gemelo*|tiene unas *iguales.*",
+  "Se *forman*|antes de|*nacer.*",
+  "Y *nunca*|cambian.",
+  "Persiguen|siempre|*contigo*|mientras *vivas.*",
+  "En *cada* cosa|que *tocas*|las *dejas.*",
+  "Un *vaso,*|una *puerta,*|una *carta.*",
+  "Por eso|hay *gente*|que las *estudia*|para *conocer*|a alguien.",
+  "Dicen que|*dicen*|más|de lo que|crees.",
+  "Y no se *pueden* mentir.",
+  "*Igual* que *ella*|con *tus*|*mensajes…*",
+  "Lo que *sentías*|se *quedó*|escrito|en *todo.*",
+  "Nunca lo *dijo.*",
+  "Pero se *notaba*|a *simple* vista.",
+  "Se *notaba* *siempre.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "EN SERIO",
+ "dura_final": 8
+}
