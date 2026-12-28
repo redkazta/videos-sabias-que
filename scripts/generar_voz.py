@@ -37,9 +37,11 @@ def main():
         sys.exit(f'No existe {guion}')
 
     g = json.loads(guion.read_text(encoding='utf-8'))
-    voz = 'es-MX-JorgeNeural'
-    rate = '-4%'
-    pitch = '-2Hz'
+    # Opciones por video. Los guiones anteriores conservan la voz predeterminada.
+    opciones = g.get('voz_opciones', {})
+    voz = opciones.get('voz', 'es-MX-JorgeNeural')
+    rate = opciones.get('rate', '-4%')
+    pitch = opciones.get('pitch', '-2Hz')
     args = sys.argv[2:]
     for i, a in enumerate(args):
         if a == '--voz' and i + 1 < len(args): voz = args[i + 1]

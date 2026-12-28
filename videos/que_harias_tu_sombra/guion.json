@@ -1,0 +1,73 @@
+{
+  "titulo": "La sombra adelantada",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías tú si tu *sombra* se moviera antes que tú?",
+    "Entras al pasillo de tu casa.",
+    "La luz sigue encendida.",
+    "Pero tu *sombra* ya dobló la esquina.",
+    "Te quedas completamente quieto.",
+    "Ella sigue caminando.",
+    "Diez segundos después,",
+    "tus pies dan los mismos pasos.",
+    "Entonces la *sombra* señala el techo.",
+    "Miras hacia arriba.",
+    "La lámpara empieza a parpadear.",
+    "Se apaga justo cuando llegas.",
+    "Solo queda la luz del *celular*.",
+    "Y en la pared aparece otra *sombra*.",
+    "¿La sigues o cierras la *puerta*?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 10,
+  "efectos": [
+    [
+      "aire",
+      0,
+      0.2
+    ],
+    [
+      "toc",
+      3,
+      0.2
+    ],
+    [
+      "reloj",
+      6,
+      0.15
+    ],
+    [
+      "bip",
+      8,
+      0.2
+    ],
+    [
+      "clic",
+      10,
+      0.2
+    ],
+    [
+      "baja",
+      11,
+      0.1
+    ],
+    [
+      "golpe",
+      13,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-3%",
+    "pitch": "+7Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}

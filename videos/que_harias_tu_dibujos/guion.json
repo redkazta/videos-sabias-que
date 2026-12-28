@@ -1,0 +1,73 @@
+{
+  "titulo": "El cuaderno vivo",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías si tus *dibujos* salieran del papel?",
+    "Estás aburrido en clase.",
+    "Dibujas una *puerta* diminuta.",
+    "La manija empieza a girar.",
+    "Un *dragón* de tinta asoma la cabeza.",
+    "Te roba el lápiz.",
+    "Y dibuja una *montaña* sobre la mesa.",
+    "La *montaña* crece de verdad.",
+    "Tu cuaderno empieza a temblar.",
+    "El *dragón* deja un borrador.",
+    "Lo pasas sobre la *montaña*.",
+    "La *montaña* desaparece.",
+    "Pero también se borra tu *silla*.",
+    "Debajo hay otra *página*.",
+    "¿Qué dibujas para salir?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 9,
+  "efectos": [
+    [
+      "pop",
+      0,
+      0.2
+    ],
+    [
+      "toc",
+      3,
+      0.2
+    ],
+    [
+      "aire",
+      4,
+      0.2
+    ],
+    [
+      "clic",
+      5,
+      0.2
+    ],
+    [
+      "golpe",
+      7,
+      0.2
+    ],
+    [
+      "reloj",
+      8,
+      0.2
+    ],
+    [
+      "baja",
+      12,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "+0%",
+    "pitch": "+10Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}

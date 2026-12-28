@@ -1,0 +1,73 @@
+{
+  "titulo": "El metro bajo el mar",
+  "gancho": "¿QUÉ HARÍAS TÚ SI…?",
+  "frases": [
+    "¿Qué harías si el *metro* abriera sus puertas bajo el mar?",
+    "Vas en el último vagón.",
+    "Las ventanas se llenan de *azul*.",
+    "Un pez enorme pasa flotando.",
+    "El tablero marca una estación desconocida.",
+    "Las *puerta*s se abren.",
+    "El agua se queda afuera, como un vidrio.",
+    "Un pez pequeño te ofrece un *boleto*.",
+    "Lo tomas y puedes respirar bajo el agua.",
+    "Das un paso fuera del tren.",
+    "La estación parece un *arrecife*.",
+    "El tren empieza a irse.",
+    "En tu *boleto* aparece una hora.",
+    "Es la hora de tu regreso.",
+    "¿Te bajas o te quedas?",
+    "Comenta qué harías tú."
+  ],
+  "golpe_frase": 11,
+  "efectos": [
+    [
+      "aire",
+      0,
+      0.2
+    ],
+    [
+      "bip",
+      4,
+      0.15
+    ],
+    [
+      "clic",
+      5,
+      0.2
+    ],
+    [
+      "pop",
+      7,
+      0.2
+    ],
+    [
+      "aire",
+      8,
+      0.2
+    ],
+    [
+      "reloj",
+      12,
+      0.2
+    ],
+    [
+      "golpe",
+      13,
+      0.2
+    ]
+  ],
+  "voz": "voz.mp3",
+  "voz_opciones": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-2%",
+    "pitch": "+5Hz"
+  },
+  "arreglos": {},
+  "cancion": null,
+  "cancion_golpe": null,
+  "cancion_dura": null,
+  "final_clip": null,
+  "final_texto": "¿QUÉ HARÍAS TÚ?",
+  "dura_final": 4
+}
