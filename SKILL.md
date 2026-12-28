@@ -1,9 +1,9 @@
 ---
 name: videos-sabias-que
-description: 'Crea videos verticales animados "¿Sabías que…?" para TikTok, Reels y Shorts: dato curioso real con golpe emocional al final. Úsala para su guion, voz, animación o edición.'
+description: 'Crea videos verticales animados "¿Sabías que…?" para TikTok, Reels y Shorts: dato curioso real y serio, con cierre que invita a seguir la página. Úsala para su guion, voz, animación o edición.'
 ---
 
-# Videos "¿Sabías que…?" con golpe final
+# Videos "¿Sabías que…?"
 
 Convierte un tema en un MP4 vertical (1080x1920, 30 cuadros por segundo) con guion, subtítulos, animación dibujada por código, voz, efectos y música que sube y explota al final. La persona normalmente no programa: háblale sencillo, en español, y corre tú los comandos.
 
@@ -19,7 +19,7 @@ Corre `python SKILL/scripts/taller.py revisar`. Si falta algo, avisa qué vas a 
 
 ## Pasos
 
-1. **Tema y tipo de golpe.** Pregunta solo lo que falte: tema (o propón 5 datos), tipo de golpe y si tiene canción propia.
+1. **Tema.** Pregunta lo que falte: tema (o propón 5 datos) y si tiene canción propia.
 2. **Verifica el dato** en internet con dos fuentes confiables antes de escribir. Si no se confirma, cambia de dato. Dile las fuentes.
 3. **Guion.** Lee `referencias/guion.md`. Enséñaselo y espera su visto bueno: la voz puede costar créditos.
 4. **Crea el video:** `taller.py nuevo videos/mi_tema` y llena `guion.json` (abajo está el formato).
@@ -48,7 +48,7 @@ Corre `python SKILL/scripts/taller.py revisar`. Si falta algo, avisa qué vas a 
 }
 ```
 - `*palabra*` sale en rojo (marca cada palabra, no la frase entera). `|` corta el subtítulo en dos.
-- Las frases se cuentan desde 0. `golpe_frase` es donde empieza la comparación ("Así como tú…").
+- Las frases se cuentan desde 0. `golpe_frase` marca el último tramo del dato (antes del cierre).
 - `efectos`: nombre, frase y segundos después de que empieza. Hay `pop aire golpe clic bip baja reloj toc`. Uno o dos por frase. Los del golpe final salen solos.
 - `cancion_golpe`: segundo de la canción que debe caer justo al terminar la última frase (el coro o el grito). `cancion_dura`: cuánto suena después. Pregúntale el segundo a la persona; no lo inventes.
 - Sin canción se usa una música de muestra original, generada por el programa.
@@ -58,7 +58,7 @@ Corre `python SKILL/scripts/taller.py revisar`. Si falta algo, avisa qué vas a 
 ## Reglas
 - **Nunca aceleres la voz.** Si queda largo, quita palabras al guion. El video entero debe durar entre 35 y 46 segundos.
 - La música está en silencio hasta el segundo 2, entra muy bajita y explota al terminar la última frase. El programa ya lo hace.
-- Antes del golpe no hay corazones, parejas ni pistas de amor. Al llegar el golpe, la imagen se oscurece.
+- Tono serio e informativo de principio a fin: sin corazones, parejas, chistes ni comparaciones con "ella". El cierre es el CTA fijo de comenta/comparte/síguenos que ya dibuja el motor.
 - Usa solo música, clips e imágenes que la persona pueda usar. Si quiere una canción conocida, recuérdale que la plataforma puede silenciar o no monetizar el video, y que es más seguro agregarla desde la biblioteca de TikTok o Instagram.
 - No dibujes personajes con dueño, logos ni personas reales.
 - No prometas vistas ni que será viral.

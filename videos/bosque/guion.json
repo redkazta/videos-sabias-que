@@ -1,0 +1,72 @@
+{
+ "titulo": "El bosque que habla",
+ "gancho": "¿SABÍAS QUE…?",
+ "frases": [
+  "¿*Sabías* *que*|bajo un *bosque*|hay una *red*|de *hongos?*",
+  "No se *ve.*",
+  "Está|bajo la *tierra,*|junto a las *raíces.*",
+  "Se llama|*red* *micorrízica.*",
+  "Los *hongos*|se *enredan*|en las raíces|y les *pasan*|*agua.*",
+  "El árbol|les da|*azúcar.*",
+  "Un *trato*|de los dos.",
+  "Por esa *red*|los árboles|se *avisan.*",
+  "Si uno es *atacado,*|manda señales|a los *demás.*",
+  "Y los otros|se *preparan*|*antes.*",
+  "Los *grandes*|alimentan|a los *pequeños.*",
+  "Conecta|cada *raíz.*",
+  "Es *como* un|*internet*|bajo tus|*pies.*",
+  "Lento, pero|*más*|*antiguo*|que cualquiera.",
+  "Y *sigue*|*moviéndose*|en *silencio.*"
+ ],
+ "golpe_frase": 10,
+ "efectos": [
+  [
+   "pop",
+   0,
+   0.1
+  ],
+  [
+   "aire",
+   2,
+   0.3
+  ],
+  [
+   "bip",
+   3,
+   0.3
+  ],
+  [
+   "pop",
+   5,
+   0.3
+  ],
+  [
+   "clic",
+   7,
+   0.4
+  ],
+  [
+   "golpe",
+   8,
+   0.5
+  ],
+  [
+   "pop",
+   11,
+   0.4
+  ],
+  [
+   "baja",
+   13,
+   0.3
+  ]
+ ],
+ "voz": "voz.mp3",
+ "arreglos": {},
+ "cancion": null,
+ "cancion_golpe": null,
+ "cancion_dura": null,
+ "final_clip": null,
+ "final_texto": "RED",
+ "dura_final": 8
+}
