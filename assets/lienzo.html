@@ -259,6 +259,23 @@ function finalAnimado(d,L){ // final propio: palabra grande + corazon que late. 
  rays(540,900,18,1900,d*.12,'#ff4a6a',.14);glow(540,900,900,'255,60,90',.5*b);
  heart(540,900,3.1*b*Math.min(1,.4+back(d/.4)*.6),'#e8283c');
  g.save();g.translate(540,900);g.scale(z*b,z*b);let sz=230;g.font=`900 ${sz}px Montserrat`;const w=g.measureText(CFG.final_texto).width;if(w>940)sz*=940/w;txt(CFG.final_texto,0,0,sz,'#fff','900');g.restore();
+ // ---- cierre: CTA siempre
+ g.save();
+ const ctaA=ss(.15,.55,d); // aparece suave
+ if(ctaA>0){
+  g.globalAlpha=ctaA;
+  const CTA='Comenta, comparte y síguenos para más datos curiosos relevantes que sigan alimentando tu inteligencia. Y compártenos con tu amigo que le serviría escucharnos.';
+  g.font='800 40px Montserrat'; g.textAlign='center'; g.textBaseline='middle';
+  const words=CTA.split(' '), lines=[]; let line='';
+  for(const w of words){ const tryLine=line?line+' '+w:w; if(g.measureText(tryLine).width>920 && line){ lines.push(line); line=w; } else line=tryLine; }
+  if(line)lines.push(line);
+  const lh=50, total=lines.length*lh, top=1380-(total-lh)/2;
+  // fondo suave para lectura
+  rr(60, top-52, W-120, total+64, 34, 'rgba(10,4,16,.55)');
+  lines.forEach((ln,i)=>{ g.font='800 40px Montserrat'; g.fillStyle='#fffaf0'; g.fillText(ln, W/2, top+i*lh); });
+  g.globalAlpha=1;
+ }
+ g.restore();
  const o=ss(L-.5,L-.05,d);if(o){g.fillStyle=`rgba(0,0,0,${o})`;g.fillRect(0,0,W,H)}
  const f=1-ss(0,.12,d);if(f){g.fillStyle=`rgba(255,255,255,${f})`;g.fillRect(0,0,W,H)}}
 function draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);if(t>=D){finalAnimado(t-D,CFG.dura_final);return}escena(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);caps(t)}
