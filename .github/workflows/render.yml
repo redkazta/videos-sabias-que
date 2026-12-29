@@ -76,10 +76,11 @@ jobs:
               | awk -F/ '/^videos\/[^\/]+\//{print $1"/"$2}' | sort -u \
               | while read d; do if [ -f "$d/guion.json" ]; then echo "$d"; fi; done > /tmp/lista.txt
             if [ ! -s /tmp/lista.txt ]; then
-              printf '%s\\n' videos/abejas videos/ahogado videos/arana videos/bateria videos/bosque videos/bostezo videos/colibri videos/dolor videos/esfera videos/esponja videos/hielo videos/huellas videos/luciernagas videos/murcielagos videos/planta videos/pulpos videos/sal videos/sueno_lucido videos/tormenta videos/venus > /tmp/lista.txt
+              printf '%s\n' videos/abejas videos/ahogado videos/arana videos/bateria videos/bosque videos/bostezo videos/colibri videos/dolor videos/esfera videos/esponja videos/hielo videos/huellas videos/luciernagas videos/murcielagos videos/planta videos/pulpos videos/sal videos/sueno_lucido videos/tormenta videos/venus > /tmp/lista.txt
             fi
           fi
           echo "Videos:"; cat /tmp/lista.txt
+          if [ ! -s /tmp/lista.txt ]; then echo "No se detectó ningún video"; exit 1; fi
           echo "COUNT=$(wc -l < /tmp/lista.txt)" >> "$GITHUB_ENV"
 
       - name: Cache Blender 4.5 LTS
